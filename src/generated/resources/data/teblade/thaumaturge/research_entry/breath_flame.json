@@ -2,7 +2,7 @@
   "category": "teblade:bladecraft",
   "column": 8,
   "icons": [
-    "thaumaturge:essentia_crystal"
+    "teblade:textures/research/breath_flame.png"
   ],
   "name": "research.teblade.breath_flame.title",
   "note_aspects": [

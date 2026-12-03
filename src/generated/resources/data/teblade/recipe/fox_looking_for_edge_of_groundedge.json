@@ -38,8 +38,8 @@
     "G": {
       "item": "minecraft:snow"
     },
-    "S": {
-      "item": "slashblade:proudsoul_trapezohedron"
+    "O": {
+      "item": "teblade:purple_orb"
     },
     "W": {
       "type": "slashblade:blade",
@@ -61,7 +61,7 @@
   },
   "pattern": [
     "ACD",
-    "BSW",
+    "BOW",
     "EFG"
   ],
   "result": {

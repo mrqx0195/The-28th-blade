@@ -1,0 +1,5 @@
+// 1.21.1	2026-12-01T02:53:28.8433907	Global Loot Modifiers : teblade
+7c9bd0e5cb0f15f27b91a8e4c7656b8fcb7a8e5d data/neoforge/loot_modifiers/global_loot_modifiers.json
+3543173d13cbb01b035fab22f09a387849406719 data/teblade/loot_modifiers/blue_orb_append_chest_loot.json
+7510d4f78f7e80d2ede30ac30ba85e786094359f data/teblade/loot_modifiers/gold_orb_loot.json
+dbbbdc865dd259e377f67b930d472192025d3dd8 data/teblade/loot_modifiers/purple_orb_append_chest_loot.json

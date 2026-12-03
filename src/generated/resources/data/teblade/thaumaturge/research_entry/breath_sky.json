@@ -2,7 +2,7 @@
   "category": "teblade:bladecraft",
   "column": 10,
   "icons": [
-    "thaumaturge:essentia_crystal"
+    "teblade:textures/research/breath_sky.png"
   ],
   "name": "research.teblade.breath_sky.title",
   "note_aspects": [

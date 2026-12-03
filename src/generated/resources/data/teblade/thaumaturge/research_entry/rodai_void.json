@@ -2,7 +2,7 @@
   "category": "teblade:bladecraft",
   "column": 2,
   "icons": [
-    "thaumaturge:void_sword"
+    "teblade:textures/research/rodai_void.png"
   ],
   "name": "research.teblade.rodai_void.title",
   "note_aspects": [

@@ -1,5 +1,5 @@
 {
-  "background": "thaumaturge:textures/gui/gui_research_back_3.png",
+  "background": "thaumaturge:textures/gui/gui_research_back_2_smooth.png",
   "formula": [
     {
       "amount": 6,
@@ -18,7 +18,7 @@
       "aspect": "thaumaturge:praecantatio"
     }
   ],
-  "icon": "thaumaturge:textures/research/cat_infusion.png",
+  "icon": "teblade:textures/research/bladecraft.png",
   "index": 1028,
   "overlay_background": "thaumaturge:textures/gui/gui_research_back_over.png",
   "required_research": "teblade:unlock_bladecraft"

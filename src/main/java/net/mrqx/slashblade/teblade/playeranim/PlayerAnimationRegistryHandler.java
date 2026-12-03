@@ -6,6 +6,7 @@ import mods.flammpfeil.slashblade.event.client.PlayerAnimationInitEvent;
 import net.minecraft.resources.ResourceLocation;
 import net.mrqx.slashblade.teblade.TEBlade;
 import net.mrqx.slashblade.teblade.registry.combo.TEBladeComboStateRegistry;
+import net.mrqx.slashblade.teblade.registry.combo.dmc3rebellion.DMC3RebellionComboStateRegistry;
 import net.mrqx.slashblade.teblade.registry.combo.dreadstorm.DreadStormComboStateRegistry;
 import net.neoforged.bus.api.SubscribeEvent;
 
@@ -21,6 +22,7 @@ public final class PlayerAnimationRegistryHandler {
     public static final ResourceLocation RAPID_SLASH_VMD = TEBlade.vmdLocPlayer(DreadStormComboStateRegistry.RAPID_SLASH_ID);
     public static final ResourceLocation DIVING_STAR_VMD = TEBlade.vmdLocPlayer(DreadStormComboStateRegistry.DIVING_STAR_ID);
     public static final ResourceLocation NO_SHADOW_VMD = TEBlade.vmdLocPlayer(DreadStormComboStateRegistry.NO_SHADOW_ID);
+    public static final ResourceLocation REBELLION_VMD = TEBlade.vmdLocPlayer(DMC3RebellionComboStateRegistry.REBELLION_ID);
     public static final ResourceLocation JUDGEMENT_CUT_STINGER_MOTION_LOC = TEBlade.vmdLocPlayer("judgement_cut_stinger");
     
     @SubscribeEvent
@@ -202,7 +204,114 @@ public final class PlayerAnimationRegistryHandler {
         //</editor-fold>
         //</editor-fold>
         
+        //<editor-fold desc="———————————————————— DMC3 DevilNeverCry ————————————————————">
+        animations.put(DMC3RebellionComboStateRegistry.REBELLION_STANDBY.getId(), new VmdAnimation(REBELLION_VMD, 0, 1, true));
+        //<editor-fold desc="———————————————————— Combo A ————————————————————">
+        animations.put(DMC3RebellionComboStateRegistry.COMBO_A1.getId(), new VmdAnimation(REBELLION_VMD, 21, 68, false));
+        animations.put(DMC3RebellionComboStateRegistry.COMBO_A1_END.getId(), new VmdAnimation(REBELLION_VMD, 38, 68, false));
+        animations.put(DMC3RebellionComboStateRegistry.COMBO_A1_END2.getId(), new VmdAnimation(REBELLION_VMD, 44, 68, false));
+        animations.put(DMC3RebellionComboStateRegistry.COMBO_A1_END3.getId(), new VmdAnimation(REBELLION_VMD, 62, 68, false));
         
+        animations.put(DMC3RebellionComboStateRegistry.COMBO_A2.getId(), new VmdAnimation(REBELLION_VMD, 69, 121, false));
+        animations.put(DMC3RebellionComboStateRegistry.COMBO_A2_END.getId(), new VmdAnimation(REBELLION_VMD, 85, 121, false));
+        animations.put(DMC3RebellionComboStateRegistry.COMBO_A2_END2.getId(), new VmdAnimation(REBELLION_VMD, 111, 121, false));
+        
+        animations.put(DMC3RebellionComboStateRegistry.COMBO_A3.getId(), new VmdAnimation(REBELLION_VMD, 122, 178, false));
+        animations.put(DMC3RebellionComboStateRegistry.COMBO_A3_END.getId(), new VmdAnimation(REBELLION_VMD, 169, 178, false));
+        //</editor-fold>
+        
+        //<editor-fold desc="———————————————————— Combo B ————————————————————">
+        animations.put(DMC3RebellionComboStateRegistry.COMBO_B2.getId(), new VmdAnimation(REBELLION_VMD, 179, 239, false));
+        animations.put(DMC3RebellionComboStateRegistry.COMBO_B2_END.getId(), new VmdAnimation(REBELLION_VMD, 214, 239, false));
+        animations.put(DMC3RebellionComboStateRegistry.COMBO_B2_END2.getId(), new VmdAnimation(REBELLION_VMD, 232, 239, false));
+        
+        animations.put(DMC3RebellionComboStateRegistry.COMBO_B3.getId(), new VmdAnimation(REBELLION_VMD, 240, 296, false));
+        animations.put(DMC3RebellionComboStateRegistry.COMBO_B3_END.getId(), new VmdAnimation(REBELLION_VMD, 279, 296, false));
+        //</editor-fold>
+        
+        //<editor-fold desc="———————————————————— Aerial Rave ————————————————————">
+        animations.put(DMC3RebellionComboStateRegistry.AERIAL_RAVE_1.getId(), new VmdAnimation(REBELLION_VMD, 492, 520, false));
+        animations.put(DMC3RebellionComboStateRegistry.AERIAL_RAVE_1_END.getId(), new VmdAnimation(REBELLION_VMD, 506, 520, false));
+        animations.put(DMC3RebellionComboStateRegistry.AERIAL_RAVE_1_END2.getId(), new VmdAnimation(REBELLION_VMD, 512, 520, false));
+        
+        animations.put(DMC3RebellionComboStateRegistry.AERIAL_RAVE_2.getId(), new VmdAnimation(REBELLION_VMD, 521, 549, false));
+        animations.put(DMC3RebellionComboStateRegistry.AERIAL_RAVE_2_END.getId(), new VmdAnimation(REBELLION_VMD, 533, 549, false));
+        animations.put(DMC3RebellionComboStateRegistry.AERIAL_RAVE_2_END2.getId(), new VmdAnimation(REBELLION_VMD, 540, 549, false));
+        
+        animations.put(DMC3RebellionComboStateRegistry.AERIAL_RAVE_3.getId(), new VmdAnimation(REBELLION_VMD, 550, 578, false));
+        animations.put(DMC3RebellionComboStateRegistry.AERIAL_RAVE_3_END.getId(), new VmdAnimation(REBELLION_VMD, 564, 578, false));
+        animations.put(DMC3RebellionComboStateRegistry.AERIAL_RAVE_3_END2.getId(), new VmdAnimation(REBELLION_VMD, 570, 578, false));
+        
+        animations.put(DMC3RebellionComboStateRegistry.AERIAL_RAVE_4.getId(), new VmdAnimation(REBELLION_VMD, 579, 607, false));
+        animations.put(DMC3RebellionComboStateRegistry.AERIAL_RAVE_4_END.getId(), new VmdAnimation(REBELLION_VMD, 598, 607, false));
+        //</editor-fold>
+        
+        //<editor-fold desc="———————————————————— Stinger / Million Stabs ————————————————————">
+        animations.put(DMC3RebellionComboStateRegistry.STINGER.getId(), new VmdAnimation(REBELLION_VMD, 387, 392, false));
+        animations.put(DMC3RebellionComboStateRegistry.STINGER_LOOP.getId(), new VmdAnimation(REBELLION_VMD, 393, 397, true));
+        animations.put(DMC3RebellionComboStateRegistry.STINGER_END.getId(), new VmdAnimation(REBELLION_VMD, 398, 438, false));
+        animations.put(DMC3RebellionComboStateRegistry.STINGER_END2.getId(), new VmdAnimation(REBELLION_VMD, 401, 438, false));
+        animations.put(DMC3RebellionComboStateRegistry.STINGER_END3.getId(), new VmdAnimation(REBELLION_VMD, 429, 438, false));
+        
+        animations.put(DMC3RebellionComboStateRegistry.MILLION_STABS_START.getId(), new VmdAnimation(REBELLION_VMD, 297, 331, false));
+        animations.put(DMC3RebellionComboStateRegistry.MILLION_STABS.getId(), new VmdAnimation(REBELLION_VMD, 301, 331, false));
+        animations.put(DMC3RebellionComboStateRegistry.MILLION_STABS_LOOP.getId(), new VmdAnimation(REBELLION_VMD, 319, 331, true));
+        animations.put(DMC3RebellionComboStateRegistry.MILLION_STABS_END.getId(), new VmdAnimation(REBELLION_VMD, 332, 386, false));
+        animations.put(DMC3RebellionComboStateRegistry.MILLION_STABS_END2.getId(), new VmdAnimation(REBELLION_VMD, 378, 386, false));
+        //</editor-fold>
+        
+        //<editor-fold desc="———————————————————— High Time (Jump) ————————————————————">
+        animations.put(DMC3RebellionComboStateRegistry.HIGH_TIME.getId(), new VmdAnimation(REBELLION_VMD, 439, 466, false));
+        animations.put(DMC3RebellionComboStateRegistry.HIGH_TIME_END.getId(), new VmdAnimation(REBELLION_VMD, 462, 466, false));
+        
+        animations.put(DMC3RebellionComboStateRegistry.HIGH_TIME_JUMP.getId(), new VmdAnimation(REBELLION_VMD, 467, 491, false));
+        animations.put(DMC3RebellionComboStateRegistry.HIGH_TIME_JUMP_END.getId(), new VmdAnimation(REBELLION_VMD, 484, 491, false));
+        //</editor-fold>
+        
+        //<editor-fold desc="———————————————————— Helm Breaker ————————————————————">
+        animations.put(DMC3RebellionComboStateRegistry.HELM_BREAKER.getId(), new VmdAnimation(REBELLION_VMD, 608, 649, false));
+        animations.put(DMC3RebellionComboStateRegistry.HELM_BREAKER_END.getId(), new VmdAnimation(REBELLION_VMD, 618, 649, false));
+        animations.put(DMC3RebellionComboStateRegistry.HELM_BREAKER_END2.getId(), new VmdAnimation(REBELLION_VMD, 642, 649, false));
+        //</editor-fold>
+        
+        //<editor-fold desc="———————————————————— Prop Shredder ————————————————————">
+        animations.put(DMC3RebellionComboStateRegistry.PROP_SHREDDER.getId(), new VmdAnimation(REBELLION_VMD, 650, 673, false));
+        animations.put(DMC3RebellionComboStateRegistry.PROP_SHREDDER_END.getId(), new VmdAnimation(REBELLION_VMD, 710, 725, false));
+        animations.put(DMC3RebellionComboStateRegistry.PROP_SHREDDER_END2.getId(), new VmdAnimation(REBELLION_VMD, 718, 725, false));
+        
+        animations.put(DMC3RebellionComboStateRegistry.PROP_SHREDDER_2.getId(), new VmdAnimation(REBELLION_VMD, 674, 702, false));
+        animations.put(DMC3RebellionComboStateRegistry.PROP_SHREDDER_2_END.getId(), new VmdAnimation(REBELLION_VMD, 702, 709, false));
+        //</editor-fold>
+        
+        //<editor-fold desc="———————————————————— Dance Macabre / Crazy Dance ————————————————————">
+        animations.put(DMC3RebellionComboStateRegistry.DANCE_MACABRE_START.getId(), new VmdAnimation(REBELLION_VMD, 1077, 1106, false));
+        animations.put(DMC3RebellionComboStateRegistry.DANCE_MACABRE_END.getId(), new VmdAnimation(REBELLION_VMD, 1098, 1106, false));
+        
+        animations.put(DMC3RebellionComboStateRegistry.DANCE_MACABRE_1.getId(), new VmdAnimation(REBELLION_VMD, 21, 68, false));
+        animations.put(DMC3RebellionComboStateRegistry.DANCE_MACABRE_2.getId(), new VmdAnimation(REBELLION_VMD, 69, 121, false));
+        animations.put(DMC3RebellionComboStateRegistry.DANCE_MACABRE_3.getId(), new VmdAnimation(REBELLION_VMD, 21, 68, false));
+        animations.put(DMC3RebellionComboStateRegistry.DANCE_MACABRE_4.getId(), new VmdAnimation(REBELLION_VMD, 179, 239, false));
+        animations.put(DMC3RebellionComboStateRegistry.DANCE_MACABRE_5.getId(), new VmdAnimation(REBELLION_VMD, 240, 296, false));
+        animations.put(DMC3RebellionComboStateRegistry.DANCE_MACABRE_6.getId(), new VmdAnimation(REBELLION_VMD, 122, 178, false));
+        
+        animations.put(DMC3RebellionComboStateRegistry.DANCE_MACABRE_MILLION_STABS_START.getId(), new VmdAnimation(REBELLION_VMD, 297, 331, false));
+        animations.put(DMC3RebellionComboStateRegistry.DANCE_MACABRE_MILLION_STABS.getId(), new VmdAnimation(REBELLION_VMD, 301, 331, false));
+        animations.put(DMC3RebellionComboStateRegistry.DANCE_MACABRE_MILLION_STABS_LOOP.getId(), new VmdAnimation(REBELLION_VMD, 319, 331, true));
+        
+        animations.put(DMC3RebellionComboStateRegistry.CRAZY_DANCE.getId(), new VmdAnimation(REBELLION_VMD, 993, 1027, false));
+        animations.put(DMC3RebellionComboStateRegistry.CRAZY_DANCE_LOOP.getId(), new VmdAnimation(REBELLION_VMD, 1013, 1027, true));
+        animations.put(DMC3RebellionComboStateRegistry.CRAZY_DANCE_END.getId(), new VmdAnimation(REBELLION_VMD, 1028, 1076, false));
+        //</editor-fold>
+        
+        //<editor-fold desc="———————————————————— Drive ————————————————————">
+        animations.put(DMC3RebellionComboStateRegistry.DRIVE.getId(), new VmdAnimation(REBELLION_VMD, 842, 884, false));
+        animations.put(DMC3RebellionComboStateRegistry.DRIVE_LOOP.getId(), new VmdAnimation(REBELLION_VMD, 885, 927, true));
+        animations.put(DMC3RebellionComboStateRegistry.DRIVE_END.getId(), new VmdAnimation(REBELLION_VMD, 928, 992, false));
+        animations.put(DMC3RebellionComboStateRegistry.DRIVE_END2.getId(), new VmdAnimation(REBELLION_VMD, 985, 992, false));
+        //</editor-fold>
+        //</editor-fold>
+        
+        //<editor-fold desc="———————————————————— Thaumaturge ————————————————————">
         animations.put(TEBlade.prefix("growth_art"), new VmdAnimation(DEFAULT_VMD, 500, 608, false));
         animations.put(TEBlade.prefix("growth_art_just"), new VmdAnimation(DEFAULT_VMD, 500, 608, false));
         animations.put(TEBlade.prefix("earth_art"), new VmdAnimation(DEFAULT_VMD, 400, 488, false));
@@ -215,9 +324,16 @@ public final class PlayerAnimationRegistryHandler {
         animations.put(TEBlade.prefix("sky_art_just"), new VmdAnimation(DEFAULT_VMD, 200, 306, false));
         animations.put(TEBlade.prefix("tide_art"), new VmdAnimation(DEFAULT_VMD, 800, 894, false));
         animations.put(TEBlade.prefix("tide_art_just"), new VmdAnimation(DEFAULT_VMD, 800, 894, false));
+        //</editor-fold>
+        
         // ————————————————————
+        
         animations.forEach((resourceLocation, vmdAnimation) ->
-            event.register(resourceLocation, () -> vmdAnimation.setBlendArms(false).setBlendLegs(false))
+            event.register(resourceLocation, () -> vmdAnimation.getClone()
+                .setBlendArms(false)
+                .setBlendLegs(false)
+                .setBlendTorso(false)
+                .setBlendHead(false))
         );
     }
 }

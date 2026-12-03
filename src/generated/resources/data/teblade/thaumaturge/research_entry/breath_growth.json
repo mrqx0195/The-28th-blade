@@ -2,7 +2,7 @@
   "category": "teblade:bladecraft",
   "column": 10,
   "icons": [
-    "thaumaturge:essentia_crystal"
+    "teblade:textures/research/breath_growth.png"
   ],
   "name": "research.teblade.breath_growth.title",
   "note_aspects": [

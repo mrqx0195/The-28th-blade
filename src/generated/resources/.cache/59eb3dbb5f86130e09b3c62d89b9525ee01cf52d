@@ -1,0 +1,8 @@
+// 1.21.1	2026-12-03T10:18:04.8372427	Loot Tables
+ef8c81a259f471439be7310f152b8efd36817b8a data/teblade/loot_table/blocks/green_orb_block.json
+eba50be15ffecf1fb318deee4b18f461b75dda02 data/teblade/loot_table/blocks/large_mandarin.json
+1b80a2c7a012a5c11f533f20b74bc4ea9794147e data/teblade/loot_table/blocks/red_orb_block.json
+d49a6d8ac54d0289d678bf1c553cc4712aebc19c data/teblade/loot_table/blocks/white_orb_block.json
+4c77ecb3cdc4adbf3ee8508ed5ca1ec36746c445 data/teblade/loot_table/blue_orb_append_chest_loot.json
+86c47bc6f23cba79a3f5a17dfc0fab2f5979c0d2 data/teblade/loot_table/gold_orb_loot.json
+d7e816b63a7c8aa80c66d4d00133ffa640859f11 data/teblade/loot_table/purple_orb_append_chest_loot.json

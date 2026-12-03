@@ -13,13 +13,13 @@
     "I": {
       "tag": "minecraft:anvil"
     },
-    "P": {
-      "tag": "slashblade:proudsouls"
+    "O": {
+      "item": "teblade:red_orb_fragment"
     }
   },
   "pattern": [
     " I ",
-    "PBP"
+    "OBO"
   ],
   "result": {
     "count": 1,

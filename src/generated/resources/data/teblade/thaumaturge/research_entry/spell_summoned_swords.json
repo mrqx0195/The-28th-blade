@@ -3,7 +3,8 @@
   "column": -2,
   "complexity": 3,
   "icons": [
-    "thaumaturge:thaumium_sword"
+    "focus:teblade:summoned_swords",
+    "focus:teblade:summoned_swords_array"
   ],
   "name": "research.teblade.spell_summoned_swords.title",
   "note_aspects": [

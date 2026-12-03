@@ -6,8 +6,8 @@
     "MixinBlandStandEventHandler",
     "MixinBlockEntityInfusionMatrix",
     "MixinComboState",
-    "MixinISlashBladeState",
     "MixinInfusionEnchantmentEvents",
+    "MixinISlashBladeState",
     "MixinItemSlashBlade",
     "MixinScannedEntity",
     "MixinSlashArts"

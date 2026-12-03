@@ -1,0 +1,54 @@
+{
+  "category": "teblade:bladecraft",
+  "column": 10,
+  "complexity": 3,
+  "icons": [
+    "teblade:textures/research/rainshower.png"
+  ],
+  "meta": [
+    "round"
+  ],
+  "name": "research.teblade.rainshower.title",
+  "note_aspects": [
+    {
+      "amount": 10,
+      "aspect": "teblade:rain"
+    },
+    {
+      "amount": 10,
+      "aspect": "teblade:stasis"
+    },
+    {
+      "amount": 5,
+      "aspect": "teblade:slash_blade"
+    },
+    {
+      "amount": 5,
+      "aspect": "teblade:proud_soul"
+    }
+  ],
+  "parents": [
+    "teblade:breath_tide",
+    "~teblade:blue_orb"
+  ],
+  "row": 5,
+  "stages": [
+    {
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "amount": 1,
+          "category": "teblade:bladecraft"
+        }
+      ],
+      "text": "research.teblade.rainshower.stage_0"
+    },
+    {
+      "recipes": [
+        "teblade:rainshower_tide_infusion",
+        "teblade:rainshower_fragmented_infusion"
+      ],
+      "text": "research.teblade.rainshower.stage_1"
+    }
+  ]
+}

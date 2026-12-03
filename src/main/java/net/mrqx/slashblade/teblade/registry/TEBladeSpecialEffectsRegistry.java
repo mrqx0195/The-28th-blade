@@ -19,4 +19,6 @@ public final class TEBladeSpecialEffectsRegistry {
         .register("sudden_rain", SuddenRain::new);
     public static final DeferredHolder<SpecialEffect, SpecialEffect> WITNESS_RAINBOW = SPECIAL_EFFECTS
         .register("witness_rainbow", WitnessRainbow::new);
+    public static final DeferredHolder<SpecialEffect, SpecialEffect> DEVIL_NEVER_CRY = SPECIAL_EFFECTS
+        .register("devil_never_cry", DevilNeverCry::new);
 }

@@ -58,11 +58,14 @@
     },
     {
       "item": "minecraft:powder_snow_bucket"
+    },
+    {
+      "item": "teblade:purple_orb"
     }
   ],
   "instability": 5,
   "research": {
-    "entry": "teblade:blade_rodai"
+    "entry": "teblade:fox_looking_for_edge_of_groundedge"
   },
   "result": {
     "components": {

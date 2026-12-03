@@ -1,0 +1,13 @@
+{
+  "behavior": {
+    "cancelAction": {
+      "frame": -1,
+      "jumpOnly": false
+    }
+  },
+  "end_frame": 392,
+  "motionLoc": "teblade:vmd/dmc3/rebellion.blade.vmd",
+  "name": "teblade.dmc3/rebellion_stinger",
+  "priority": 70,
+  "start_frame": 387
+}

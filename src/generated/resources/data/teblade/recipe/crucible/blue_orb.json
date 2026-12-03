@@ -1,0 +1,27 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "amount": 15,
+      "aspect": "thaumaturge:victus"
+    },
+    {
+      "amount": 15,
+      "aspect": "thaumaturge:ordo"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:alkimia"
+    }
+  ],
+  "catalyst": {
+    "item": "slashblade:proudsoul_sphere"
+  },
+  "research": {
+    "entry": "teblade:blue_orb"
+  },
+  "result": {
+    "count": 1,
+    "id": "teblade:blue_orb"
+  }
+}

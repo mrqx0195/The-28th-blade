@@ -1,0 +1,20 @@
+{
+  "behavior": {
+    "cancelAction": {
+      "frame": -1,
+      "jumpOnly": false
+    },
+    "tickStun": [
+      {
+        "needPower": false,
+        "stunValue": 12,
+        "tick": 0
+      }
+    ]
+  },
+  "end_frame": 702,
+  "motionLoc": "teblade:vmd/dmc3/rebellion.blade.vmd",
+  "name": "teblade.dmc3/rebellion_prop_shredder_2",
+  "priority": 70,
+  "start_frame": 674
+}

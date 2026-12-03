@@ -1,0 +1,8 @@
+{
+  "entries": [
+    "teblade:blue_orb_append_chest_loot",
+    "teblade:purple_orb_append_chest_loot",
+    "teblade:gold_orb_loot"
+  ],
+  "replace": false
+}

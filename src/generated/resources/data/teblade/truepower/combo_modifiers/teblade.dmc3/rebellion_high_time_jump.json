@@ -1,0 +1,13 @@
+{
+  "behavior": {
+    "cancelAction": {
+      "frame": -1,
+      "jumpOnly": true
+    }
+  },
+  "end_frame": 484,
+  "motionLoc": "teblade:vmd/dmc3/rebellion.blade.vmd",
+  "name": "teblade.dmc3/rebellion_high_time_jump",
+  "priority": 70,
+  "start_frame": 467
+}

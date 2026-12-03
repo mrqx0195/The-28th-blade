@@ -1,0 +1,20 @@
+{
+  "behavior": {
+    "cancelAction": {
+      "frame": -1,
+      "jumpOnly": false
+    },
+    "tickStun": [
+      {
+        "needPower": false,
+        "stunValue": 12,
+        "tick": 4
+      }
+    ]
+  },
+  "end_frame": 85,
+  "motionLoc": "teblade:vmd/dmc3/rebellion.blade.vmd",
+  "name": "teblade.dmc3/rebellion_combo_a2",
+  "priority": 100,
+  "start_frame": 69
+}

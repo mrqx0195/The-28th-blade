@@ -5,7 +5,7 @@
   },
   "color": 9067775,
   "complexity": 7,
-  "icon": "thaumaturge:textures/foci/rift.png",
+  "icon": "teblade:textures/foci/judgement_cut.png",
   "research": {
     "entry": "teblade:spell_judgement_cut"
   },

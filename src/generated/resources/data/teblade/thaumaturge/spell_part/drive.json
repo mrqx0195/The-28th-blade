@@ -5,7 +5,7 @@
   },
   "color": 16747099,
   "complexity": 4,
-  "icon": "thaumaturge:textures/foci/bolt.png",
+  "icon": "teblade:textures/foci/drive.png",
   "research": {
     "entry": "teblade:spell_drive"
   },

@@ -21,6 +21,9 @@
         "refine": 174
       }
     },
+    "O": {
+      "item": "teblade:blue_orb"
+    },
     "P": {
       "item": "slashblade:proudsoul_trapezohedron"
     },
@@ -32,9 +35,9 @@
     }
   },
   "pattern": [
-    "WWW",
+    "WOW",
     "PBP",
-    "SSS"
+    "SOS"
   ],
   "result": {
     "count": 1,

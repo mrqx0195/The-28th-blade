@@ -1,0 +1,27 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "amount": 3,
+      "aspect": "teblade:proud_soul"
+    },
+    {
+      "amount": 4,
+      "aspect": "thaumaturge:victus"
+    },
+    {
+      "amount": 4,
+      "aspect": "thaumaturge:ordo"
+    }
+  ],
+  "catalyst": {
+    "item": "teblade:blue_orb_fragment"
+  },
+  "research": {
+    "entry": "teblade:blue_orb"
+  },
+  "result": {
+    "count": 2,
+    "id": "teblade:blue_orb_fragment"
+  }
+}

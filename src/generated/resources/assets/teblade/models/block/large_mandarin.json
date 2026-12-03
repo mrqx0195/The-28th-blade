@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "teblade:block/large_mandarin_bottom",
+    "side": "teblade:block/large_mandarin_side",
+    "top": "teblade:block/large_mandarin_top"
+  }
+}

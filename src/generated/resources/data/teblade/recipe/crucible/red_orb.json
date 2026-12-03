@@ -1,0 +1,27 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "amount": 4,
+      "aspect": "teblade:proud_soul"
+    },
+    {
+      "amount": 10,
+      "aspect": "teblade:akuryo"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:aversio"
+    }
+  ],
+  "catalyst": {
+    "item": "slashblade:proudsoul"
+  },
+  "research": {
+    "entry": "teblade:red_orb"
+  },
+  "result": {
+    "count": 1,
+    "id": "teblade:red_orb"
+  }
+}

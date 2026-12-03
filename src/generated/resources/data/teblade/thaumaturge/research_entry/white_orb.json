@@ -1,0 +1,45 @@
+{
+  "category": "teblade:bladecraft",
+  "column": -3,
+  "icons": [
+    "teblade:white_orb"
+  ],
+  "name": "research.teblade.white_orb.title",
+  "note_aspects": [
+    {
+      "amount": 5,
+      "aspect": "teblade:proud_soul"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:spiritus"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:cognitio"
+    }
+  ],
+  "parents": [
+    "teblade:proudsoul_alchemy"
+  ],
+  "row": -4,
+  "stages": [
+    {
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "amount": 1,
+          "category": "teblade:bladecraft"
+        }
+      ],
+      "text": "research.teblade.white_orb.stage_0"
+    },
+    {
+      "recipes": [
+        "teblade:crucible/white_orb",
+        "teblade:white_orb_block"
+      ],
+      "text": "research.teblade.white_orb.stage_1"
+    }
+  ]
+}

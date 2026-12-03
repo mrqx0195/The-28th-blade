@@ -1,0 +1,47 @@
+{
+  "category": "teblade:bladecraft",
+  "column": -5,
+  "icons": [
+    "teblade:red_orb"
+  ],
+  "name": "research.teblade.red_orb.title",
+  "note_aspects": [
+    {
+      "amount": 5,
+      "aspect": "teblade:proud_soul"
+    },
+    {
+      "amount": 5,
+      "aspect": "teblade:akuryo"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:aversio"
+    }
+  ],
+  "parents": [
+    "teblade:proudsoul_alchemy"
+  ],
+  "row": -4,
+  "stages": [
+    {
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "amount": 1,
+          "category": "teblade:bladecraft"
+        }
+      ],
+      "text": "research.teblade.red_orb.stage_0"
+    },
+    {
+      "recipes": [
+        "teblade:crucible/red_orb_fragment",
+        "teblade:crucible/red_orb",
+        "teblade:red_orb",
+        "teblade:red_orb_block"
+      ],
+      "text": "research.teblade.red_orb.stage_1"
+    }
+  ]
+}

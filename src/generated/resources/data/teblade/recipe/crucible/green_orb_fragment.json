@@ -1,0 +1,23 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "amount": 2,
+      "aspect": "thaumaturge:victus"
+    },
+    {
+      "amount": 2,
+      "aspect": "thaumaturge:herba"
+    }
+  ],
+  "catalyst": {
+    "item": "slashblade:proudsoul_tiny"
+  },
+  "research": {
+    "entry": "teblade:green_orb"
+  },
+  "result": {
+    "count": 1,
+    "id": "teblade:green_orb_fragment"
+  }
+}

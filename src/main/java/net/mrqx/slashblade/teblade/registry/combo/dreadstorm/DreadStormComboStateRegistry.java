@@ -65,7 +65,8 @@ public final class DreadStormComboStateRegistry {
     public static final DeferredRegister<ComboState> COMBO_STATE = TEBladeComboStateRegistry.COMBO_STATE;
     
     //<editor-fold desc="———————————————————— ID ————————————————————">
-    public static final String DREAD_STORM_PREFIX = "dread_storm_";
+    public static final String DREAD_STORM_ID = "dread_storm";
+    public static final String DREAD_STORM_PREFIX = DREAD_STORM_ID + "/";
     public static final String COMBO_PREFIX = DREAD_STORM_PREFIX + "combo_";
     public static final String LOOP_SUFFIX = "_loop";
     public static final String LOOP2_SUFFIX = LOOP_SUFFIX + "2";
@@ -918,13 +919,13 @@ public final class DreadStormComboStateRegistry {
             .nextOfTimeout(entity -> TEBlade.prefix(UPPER_SLASH_JUMP_END_ID))
             .clickAction(entity -> {
                 Vec3 motion = entity.getDeltaMovement();
-                entity.setDeltaMovement(motion.x, 0.6f, motion.z);
+                entity.setDeltaMovement(motion.x, 0.6, motion.z);
                 entity.setOnGround(false);
                 entity.hasImpulse = true;
             })
             .addTickAction(entity -> {
                 Vec3 motion = entity.getDeltaMovement();
-                entity.setDeltaMovement(motion.x, 0.6f, motion.z);
+                entity.setDeltaMovement(motion.x, 0.6, motion.z);
                 AttackManager.areaAttack(entity, target -> {
                 }, 0.4f, true, true, true);
             })
@@ -1279,6 +1280,9 @@ public final class DreadStormComboStateRegistry {
     //</editor-fold>
     
     //<editor-fold desc="———————————————————— Judgement Cut ————————————————————">
+    /*
+        作为 SA
+    */
     public static final Function<LivingEntity, ResourceLocation> JUDGEMENT_CUT_NEXT_STINGER = entity -> {
         if (!entity.onGround()) {
             long elapsed = ComboState.getElapsed(entity);

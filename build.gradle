@@ -190,8 +190,8 @@ dependencies {
 
 
     // Thaumaturge, forked and fix for jitpack
-    implementation 'com.github.mrqx0195:Thaumaturge:e898f3a4d0'
-    implementation "curse.maven:thaumaturge-tinker-1792741:9563092"
+    implementation 'com.github.mrqx0195:Thaumaturge:e6a4c6e629'
+    implementation "curse.maven:thaumaturge-tinker-1792741:9687963"
 
     // Test
     runtimeOnly "maven.modrinth:moonlight:UG29KBvQ"
@@ -199,6 +199,7 @@ dependencies {
     runtimeOnly "me.shedaniel.cloth:cloth-config-neoforge:15.0.140"
     runtimeOnly "dev.architectury:architectury-neoforge:13.0.8"
     runtimeOnly "maven.modrinth:itemzoomer:2.3.0-1.21.1-neoforge"
+    runtimeOnly "maven.modrinth:item-icon-exporter:1.0.3-NeoForge-1.21.1"
 
     implementation "org.jetbrains:annotations:17.0.0"
 }

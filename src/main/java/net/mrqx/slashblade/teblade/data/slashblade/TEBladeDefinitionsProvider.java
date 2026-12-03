@@ -1,6 +1,7 @@
 package net.mrqx.slashblade.teblade.data.slashblade;
 
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import mods.flammpfeil.slashblade.client.renderer.CarryType;
 import mods.flammpfeil.slashblade.item.SwordType;
 import mods.flammpfeil.slashblade.registry.SlashArtsRegistry;
 import mods.flammpfeil.slashblade.registry.slashblade.EnchantmentDefinition;
@@ -20,10 +21,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.phys.Vec3;
 import net.mrqx.slashblade.teblade.TEBlade;
+import net.mrqx.slashblade.teblade.registry.TEBladeItemRegistry;
 import net.mrqx.slashblade.teblade.registry.TEBladeSlashArtsRegistry;
 import net.mrqx.slashblade.teblade.registry.TEBladeSpecialEffectsRegistry;
 import net.mrqx.slashblade.teblade.registry.TEBladeSwordTypes;
+import net.mrqx.slashblade.teblade.registry.combo.dmc3rebellion.DMC3RebellionComboStateRegistry;
 import net.mrqx.slashblade.teblade.registry.combo.dreadstorm.DreadStormComboStateRegistry;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 
@@ -46,7 +50,8 @@ public final class TEBladeDefinitionsProvider extends DatapackBuiltinEntriesProv
         PropertiesDefinition.Builder.newInstance()
             .maxDamage(20)
             .build(),
-        List.of()
+        List.of(),
+        TEBladeItemRegistry.CREATIVE_TAB.getId()
     ));
     public static final ResourceKey<SlashBladeDefinition> RAINSHOWER = register("rainshower", bootstrap -> new SlashBladeDefinition(
         TEBlade.prefix("rainshower"),
@@ -65,7 +70,8 @@ public final class TEBladeDefinitionsProvider extends DatapackBuiltinEntriesProv
         List.of(
             new EnchantmentDefinition(getEnchantmentID(bootstrap, Enchantments.POWER), 5),
             new EnchantmentDefinition(getEnchantmentID(bootstrap, Enchantments.EFFICIENCY), 5)
-        )
+        ),
+        TEBladeItemRegistry.CREATIVE_TAB.getId()
     ));
     public static final ResourceKey<SlashBladeDefinition> FOX_LOOKING_FOR_EDGE_OF_GROUNDEDGE = register("fox_looking_for_edge_of_groundedge", bootstrap -> new SlashBladeDefinition(
         TEBlade.prefix("fox_looking_for_edge_of_groundedge"),
@@ -85,7 +91,8 @@ public final class TEBladeDefinitionsProvider extends DatapackBuiltinEntriesProv
             new EnchantmentDefinition(getEnchantmentID(bootstrap, Enchantments.FROST_WALKER), 8),
             new EnchantmentDefinition(getEnchantmentID(bootstrap, Enchantments.EFFICIENCY), 2),
             new EnchantmentDefinition(getEnchantmentID(bootstrap, Enchantments.QUICK_CHARGE), 2)
-        )
+        ),
+        TEBladeItemRegistry.CREATIVE_TAB.getId()
     ));
     public static final ResourceKey<SlashBladeDefinition> YAMATO_DREAD_STORM = register("yamato_dread_storm", bootstrap -> new SlashBladeDefinition(
         TEBlade.prefix("yamato_dread_storm"),
@@ -107,7 +114,31 @@ public final class TEBladeDefinitionsProvider extends DatapackBuiltinEntriesProv
             new EnchantmentDefinition(getEnchantmentID(bootstrap, Enchantments.INFINITY), 5),
             new EnchantmentDefinition(getEnchantmentID(bootstrap, Enchantments.SHARPNESS), 5),
             new EnchantmentDefinition(getEnchantmentID(bootstrap, Enchantments.SWEEPING_EDGE), 5)
-        )
+        ),
+        TEBladeItemRegistry.CREATIVE_TAB.getId()
+    ));
+    public static final ResourceKey<SlashBladeDefinition> DMC3_REBELLION = register("dmc3/rebellion", bootstrap -> new SlashBladeDefinition(
+        TEBlade.prefix("dmc3/rebellion"),
+        RenderDefinition.Builder.newInstance()
+            .textureName(TEBlade.prefix("model/named/dmc3/rebellion.png"))
+            .modelName(TEBlade.prefix("model/named/dmc3/rebellion.obj"))
+            .effectColor(getARGBFromRGBA(0x4D0404FF))
+            .standbyRenderType(CarryType.NINJA)
+            .firstPersonOffset(new Vec3(0.0, -0.1, 0.5))
+            .build(),
+        PropertiesDefinition.Builder.newInstance()
+            .maxDamage(1000)
+            .baseAttackModifier(14)
+            .rootComboState(DMC3RebellionComboStateRegistry.REBELLION_STANDBY.getId())
+            .slashArtsType(TEBladeSlashArtsRegistry.REBELLION_DRIVE.getId())
+            .addSpecialEffect(TEBladeSpecialEffectsRegistry.DEVIL_NEVER_CRY.getId())
+            .defaultSwordType(List.of(SwordType.BEWITCHED, TEBladeSwordTypes.ANOMALY.getValue()))
+            .build(),
+        List.of(
+            new EnchantmentDefinition(getEnchantmentID(bootstrap, Enchantments.SHARPNESS), 5),
+            new EnchantmentDefinition(getEnchantmentID(bootstrap, Enchantments.SWEEPING_EDGE), 5)
+        ),
+        TEBladeItemRegistry.CREATIVE_TAB.getId()
     ));
     
     public TEBladeDefinitionsProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {

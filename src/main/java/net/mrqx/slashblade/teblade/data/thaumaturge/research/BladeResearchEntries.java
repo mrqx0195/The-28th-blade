@@ -26,6 +26,8 @@ import net.mrqx.slashblade.teblade.compat.thaumaturge.TEBladeResearchKeys;
 import net.mrqx.slashblade.teblade.compat.thaumaturge.blade.ThaumaturgeBladeForms;
 import net.mrqx.slashblade.teblade.data.thaumaturge.aspect.TEBladeAspects;
 import net.mrqx.slashblade.teblade.data.thaumaturge.recipe.TEBladeThaumaturgeRecipes;
+import net.mrqx.slashblade.teblade.data.thaumaturge.spell.TEBladeSpellPartsBootstrap;
+import net.mrqx.slashblade.teblade.registry.TEBladeItemRegistry;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -43,6 +45,18 @@ public final class BladeResearchEntries {
     public static final ResourceLocation SPELL_JUDGEMENT_CUT = TEBlade.prefix("spell_judgement_cut");
     public static final ResourceLocation SPELL_SUMMONED_SWORDS = TEBlade.prefix("spell_summoned_swords");
     
+    public static final ResourceLocation PROUDSOUL_ALCHEMY = TEBlade.prefix("proudsoul_alchemy");
+    public static final ResourceLocation RED_ORB = TEBlade.prefix("red_orb");
+    public static final ResourceLocation GREEN_ORB = TEBlade.prefix("green_orb");
+    public static final ResourceLocation WHITE_ORB = TEBlade.prefix("white_orb");
+    public static final ResourceLocation BLUE_ORB = TEBlade.prefix("blue_orb");
+    public static final ResourceLocation PURPLE_ORB = TEBlade.prefix("purple_orb");
+    public static final ResourceLocation GOLD_ORB = TEBlade.prefix("gold_orb");
+    public static final ResourceLocation RAINSHOWER = TEBlade.prefix("rainshower");
+    public static final ResourceLocation FOX_LOOKING_FOR_EDGE_OF_GROUNDEDGE = TEBlade.prefix("fox_looking_for_edge_of_groundedge");
+    
+    private static final ResourceLocation UPSTREAM_BASE_ALCHEMY = TTIds.rl("base_alchemy");
+    private static final ResourceLocation UPSTREAM_BASE_INFUSION = TTIds.rl("base_infusion");
     private static final ResourceLocation UPSTREAM_ELEMENTAL_TOOLS = TTIds.rl("elemental_tools");
     private static final ResourceLocation UPSTREAM_ROD_SILVERWOOD = TTIds.rl("rod_silverwood");
     private static final ResourceLocation UPSTREAM_BASE_ELDRITCH = TTIds.rl("base_eldritch");
@@ -59,10 +73,16 @@ public final class BladeResearchEntries {
         return TEBlade.prefix(ThaumaturgeBladeForms.base(family).path());
     }
     
+    public static ResourceLocation researchIcon(ResourceLocation location) {
+        return location.withPrefix("textures/research/").withSuffix(".png");
+    }
+    
     public static void bootstrap(BootstrapContext<IResearchEntry> context) {
         firstSteps(context);
+        alchemy(context);
         families(context);
         breaths(context);
+        namedBlades(context);
         endgame(context);
         spellArts(context);
     }
@@ -76,7 +96,8 @@ public final class BladeResearchEntries {
             parents(UPSTREAM_ELEMENTAL_TOOLS, SCANNED), Set.of(ResearchEntryMeta.ROUND, ResearchEntryMeta.HIDDEN),
             Gate.OBSERVATION, price(AspectList.of(aspect(aspects, TEBladeAspects.PROUD_SOUL, 5))),
             BladeResearchStages.pages(UNLOCK, List.of(), 0));
-        entry(context, BLADE_RODAI, CATEGORY, new Cell(0, 0), TTItems.WAND_ROD_SILVERWOOD.getKey().location(),
+        entryWithIcons(context, BLADE_RODAI, CATEGORY, new Cell(0, 0),
+            List.of(ResearchIcon.ofTexture(researchIcon(BLADE_RODAI))),
             parents(UNLOCK, UPSTREAM_ROD_SILVERWOOD), Set.of(), Gate.OBSERVATION,
             cost(aspect(aspects, TEBladeAspects.SLASH_BLADE, 5), aspect(aspects, TTAspects.HERBA, 5)),
             BladeResearchStages.pages(BLADE_RODAI, List.of(
@@ -95,7 +116,8 @@ public final class BladeResearchEntries {
             };
             Gate gate = family == ThaumaturgeBladeForms.Family.BLOOD || family == ThaumaturgeBladeForms.Family.TAINT
                 ? Gate.theory(2) : Gate.OBSERVATION;
-            entry(context, family(family), CATEGORY, new Cell(2, -3 + family.ordinal() * 2), familyIcon(family),
+            entryWithIcons(context, family(family), CATEGORY, new Cell(2, -3 + family.ordinal() * 2),
+                List.of(ResearchIcon.ofTexture(researchIcon(family(family)))),
                 prerequisites, Set.of(), gate, familyCost(aspects, family),
                 BladeResearchStages.pages(family(family), List.of(TEBladeThaumaturgeRecipes.rodaiId(family)),
                     family == ThaumaturgeBladeForms.Family.MYSTERY ? 0 : 1));
@@ -104,15 +126,16 @@ public final class BladeResearchEntries {
     
     private static void breaths(BootstrapContext<IResearchEntry> context) {
         HolderGetter<IAspect> aspects = context.lookup(IAspect.REGISTRY_KEY);
-        entry(context, SIX_BREATHS, CATEGORY, new Cell(5, 0), TTItems.ESSENTIA_CRYSTAL.getKey().location(),
+        entry(context, SIX_BREATHS, CATEGORY, new Cell(5, 0), TTItems.PRIMAL_CHARM.getKey().location(),
             parents(BLADE_RODAI, UPSTREAM_ELEMENTAL_TOOLS), Set.of(ResearchEntryMeta.HIDDEN), Gate.theory(2),
             cost(aspect(aspects, TEBladeAspects.SLASH_BLADE, 5), aspect(aspects, TTAspects.PRAECANTATIO, 10)),
             BladeResearchStages.pages(SIX_BREATHS, List.of(), 0));
         for (ThaumaturgeBladeForms.Element element : ThaumaturgeBladeForms.Element.values()) {
             List<AspectInstance> entries = elementAspects(element).stream().map(aspect -> aspect(aspects, aspect, 5)).collect(Collectors.toCollection(() -> new ArrayList<>(2)));
-            entry(context, breath(element), CATEGORY,
+            entryWithIcons(context, breath(element), CATEGORY,
                 new Cell(8 + element.ordinal() % 2 * 2, -3 + element.ordinal() / 2 * 3),
-                TTItems.ESSENTIA_CRYSTAL.getKey().location(), parents(SIX_BREATHS), Set.of(), Gate.OBSERVATION,
+                List.of(ResearchIcon.ofTexture(researchIcon(breath(element)))),
+                parents(SIX_BREATHS), Set.of(), Gate.OBSERVATION,
                 new Price(AspectList.ofEntries(entries), crystals(context, element)),
                 BladeResearchStages.pages(breath(element), TEBladeThaumaturgeRecipes.elementIds(element), 0));
         }
@@ -126,7 +149,8 @@ public final class BladeResearchEntries {
                 aspect(aspects, TTAspects.ORDO, 5), aspect(aspects, TTAspects.PRAECANTATIO, 5))),
                 salts(context)),
             BladeResearchStages.pages(BLADE_REVERT, TEBladeThaumaturgeRecipes.reversionIds(), 0));
-        entry(context, PRIMORDIAL_CURSE, CATEGORY, new Cell(13, 0), TTItems.PRIMORDIAL_PEARL.getKey().location(),
+        entryWithIcons(context, PRIMORDIAL_CURSE, CATEGORY, new Cell(13, 0),
+            List.of(ResearchIcon.ofTexture(researchIcon(PRIMORDIAL_CURSE))),
             parents(SIX_BREATHS, UPSTREAM_PRIMORDIAL_PEARL, UPSTREAM_WARP),
             Set.of(ResearchEntryMeta.SPIKY, ResearchEntryMeta.HIDDEN), Gate.theory(3),
             cost(
@@ -140,26 +164,174 @@ public final class BladeResearchEntries {
         );
     }
     
-    private static void spellArts(BootstrapContext<IResearchEntry> context) {
+    private static void alchemy(BootstrapContext<IResearchEntry> context) {
         HolderGetter<IAspect> aspects = context.lookup(IAspect.REGISTRY_KEY);
-        entry(context, SPELL_DRIVE, CATEGORY, new Cell(-3, 2), SlashBladeItems.SLASHBLADE.getKey().location(),
-            parents(UNLOCK), Set.of(ResearchEntryMeta.REVERSE), Gate.theory(2),
-            cost(aspect(aspects, TEBladeAspects.SLASH_BLADE, 3), aspect(aspects, TTAspects.MOTUS, 3)), BladeResearchStages.single(SPELL_DRIVE));
-        entry(context, SPELL_JUDGEMENT_CUT, CATEGORY, new Cell(-1, 2), TTItems.VOID_SWORD.getKey().location(),
-            parents(UNLOCK), Set.of(ResearchEntryMeta.REVERSE), Gate.theory(3),
-            cost(aspect(aspects, TEBladeAspects.PROUD_SOUL, 5), aspect(aspects, TTAspects.VACUOS, 5)), BladeResearchStages.single(SPELL_JUDGEMENT_CUT));
-        entry(context, SPELL_SUMMONED_SWORDS, CATEGORY, new Cell(-2, 3), TTItems.THAUMIUM_SWORD.getKey().location(),
-            parents(BLADE_RODAI), Set.of(), Gate.theory(3),
-            cost(aspect(aspects, TEBladeAspects.AKURYO, 5), aspect(aspects, TTAspects.PRAECANTATIO, 5)), BladeResearchStages.single(SPELL_SUMMONED_SWORDS));
+        entryWithIcons(context, PROUDSOUL_ALCHEMY, CATEGORY, new Cell(-3, -2),
+            List.of(
+                ResearchIcon.ofItem(SlashBladeItems.PROUDSOUL_TRAPEZOHEDRON.getKey().location())
+            ),
+            parents(UNLOCK, UPSTREAM_BASE_ALCHEMY), Set.of(), Gate.OBSERVATION,
+            cost(
+                aspect(aspects, TEBladeAspects.PROUD_SOUL, 5),
+                aspect(aspects, TTAspects.ALKIMIA, 5),
+                aspect(aspects, TTAspects.METALLUM, 5)
+            ),
+            BladeResearchStages.pages(PROUDSOUL_ALCHEMY, List.of(
+                TEBladeThaumaturgeRecipes.CRUCIBLE_PROUDSOUL,
+                TEBladeThaumaturgeRecipes.CRUCIBLE_PROUDSOUL_INGOT,
+                TEBladeThaumaturgeRecipes.CRUCIBLE_PROUDSOUL_SPHERE,
+                TEBladeThaumaturgeRecipes.CRUCIBLE_PROUDSOUL_CRYSTAL,
+                TEBladeThaumaturgeRecipes.CRUCIBLE_PROUDSOUL_TRAPEZOHEDRON
+            ), 0));
+        
+        entryWithIcons(context, RED_ORB, CATEGORY, new Cell(-5, -4),
+            List.of(
+                ResearchIcon.ofItem(TEBladeItemRegistry.RED_ORB.getId())
+            ),
+            parents(PROUDSOUL_ALCHEMY), Set.of(), Gate.OBSERVATION,
+            cost(
+                aspect(aspects, TEBladeAspects.PROUD_SOUL, 5),
+                aspect(aspects, TEBladeAspects.AKURYO, 5),
+                aspect(aspects, TTAspects.AVERSIO, 5)
+            ),
+            BladeResearchStages.pages(RED_ORB, List.of(
+                TEBladeThaumaturgeRecipes.CRUCIBLE_RED_ORB_FRAGMENT,
+                TEBladeThaumaturgeRecipes.CRUCIBLE_RED_ORB,
+                TEBlade.prefix("red_orb"),
+                TEBlade.prefix("red_orb_block")
+            ), 0));
+        
+        entryWithIcons(context, GREEN_ORB, CATEGORY, new Cell(-4, -5),
+            List.of(
+                ResearchIcon.ofItem(TEBladeItemRegistry.GREEN_ORB.getId())
+            ),
+            parents(PROUDSOUL_ALCHEMY), Set.of(), Gate.OBSERVATION,
+            cost(
+                aspect(aspects, TEBladeAspects.PROUD_SOUL, 5),
+                aspect(aspects, TTAspects.VICTUS, 5),
+                aspect(aspects, TTAspects.HERBA, 5)
+            ),
+            BladeResearchStages.pages(GREEN_ORB, List.of(
+                TEBladeThaumaturgeRecipes.CRUCIBLE_GREEN_ORB_FRAGMENT,
+                TEBladeThaumaturgeRecipes.CRUCIBLE_GREEN_ORB,
+                TEBlade.prefix("green_orb"),
+                TEBlade.prefix("green_orb_block")
+            ), 0));
+        
+        entry(context, WHITE_ORB, CATEGORY, new Cell(-3, -4), TEBladeItemRegistry.WHITE_ORB.getId(),
+            parents(PROUDSOUL_ALCHEMY), Set.of(), Gate.OBSERVATION,
+            cost(
+                aspect(aspects, TEBladeAspects.PROUD_SOUL, 5),
+                aspect(aspects, TTAspects.SPIRITUS, 5),
+                aspect(aspects, TTAspects.COGNITIO, 5)
+            ),
+            BladeResearchStages.pages(WHITE_ORB, List.of(
+                TEBladeThaumaturgeRecipes.CRUCIBLE_WHITE_ORB,
+                TEBlade.prefix("white_orb_block")
+            ), 0));
+        
+        entryWithIcons(context, BLUE_ORB, CATEGORY, new Cell(-2, -5),
+            List.of(
+                ResearchIcon.ofItem(TEBladeItemRegistry.BLUE_ORB.getId())
+            ),
+            parents(PROUDSOUL_ALCHEMY), Set.of(), Gate.theory(2),
+            new Price(AspectList.ofEntries(List.of(
+                aspect(aspects, TEBladeAspects.PROUD_SOUL, 5),
+                aspect(aspects, TTAspects.VICTUS, 5),
+                aspect(aspects, TTAspects.ORDO, 5)
+            )), items(context, TEBladeItemRegistry.BLUE_ORB_FRAGMENT.getKey())),
+            BladeResearchStages.pages(BLUE_ORB, List.of(
+                TEBladeThaumaturgeRecipes.CRUCIBLE_BLUE_ORB_FRAGMENT,
+                TEBladeThaumaturgeRecipes.CRUCIBLE_BLUE_ORB,
+                TEBlade.prefix("blue_orb")
+            ), 0));
+        
+        entryWithIcons(context, PURPLE_ORB, CATEGORY, new Cell(-1, -4),
+            List.of(
+                ResearchIcon.ofItem(TEBladeItemRegistry.PURPLE_ORB.getId())
+            ),
+            parents(PROUDSOUL_ALCHEMY), Set.of(), Gate.theory(2),
+            new Price(AspectList.ofEntries(List.of(
+                aspect(aspects, TEBladeAspects.PROUD_SOUL, 5),
+                aspect(aspects, TTAspects.PRAECANTATIO, 5),
+                aspect(aspects, TTAspects.AURAM, 5)
+            )), items(context, TEBladeItemRegistry.PURPLE_ORB_FRAGMENT.getKey())),
+            BladeResearchStages.pages(PURPLE_ORB, List.of(
+                TEBladeThaumaturgeRecipes.CRUCIBLE_PURPLE_ORB_FRAGMENT,
+                TEBladeThaumaturgeRecipes.CRUCIBLE_PURPLE_ORB,
+                TEBlade.prefix("purple_orb")
+            ), 0));
+        
+        entry(context, GOLD_ORB, CATEGORY, new Cell(-3, -7), TEBladeItemRegistry.GOLD_ORB.getId(),
+            parents(RED_ORB, GREEN_ORB, WHITE_ORB, BLUE_ORB, PURPLE_ORB),
+            Set.of(ResearchEntryMeta.SPIKY, ResearchEntryMeta.REVERSE), Gate.theory(3),
+            cost(
+                aspect(aspects, TEBladeAspects.PROUD_SOUL, 10),
+                aspect(aspects, TTAspects.PERMUTATIO, 10),
+                aspect(aspects, TTAspects.SPIRITUS, 10),
+                aspect(aspects, TTAspects.DESIDERIUM, 10)
+            ),
+            BladeResearchStages.pages(GOLD_ORB, List.of(TEBladeThaumaturgeRecipes.CRUCIBLE_GOLD_ORB), 1));
     }
     
-    private static ResourceLocation familyIcon(ThaumaturgeBladeForms.Family family) {
-        return switch (family) {
-            case MYSTERY -> TTItems.THAUMIUM_SWORD.getKey().location();
-            case VOID -> TTItems.VOID_SWORD.getKey().location();
-            case BLOOD -> TTItems.CRIMSON_BLADE.getKey().location();
-            case TAINT -> TTItems.CRYSTAL_VITIUM.getKey().location();
-        };
+    private static void namedBlades(BootstrapContext<IResearchEntry> context) {
+        HolderGetter<IAspect> aspects = context.lookup(IAspect.REGISTRY_KEY);
+        Set<ResearchParent> foxParents = new LinkedHashSet<>();
+        foxParents.add(ResearchParent.of(BLADE_RODAI));
+        foxParents.add(ResearchParent.of(UPSTREAM_BASE_INFUSION));
+        foxParents.add(new ResearchParent(PURPLE_ORB, 0, true));
+        entryWithIcons(context, FOX_LOOKING_FOR_EDGE_OF_GROUNDEDGE, CATEGORY, new Cell(0, 3),
+            List.of(
+                ResearchIcon.ofTexture(researchIcon(FOX_LOOKING_FOR_EDGE_OF_GROUNDEDGE))
+            ),
+            foxParents, Set.of(), Gate.theory(2),
+            cost(
+                aspect(aspects, TTAspects.BESTIA, 5),
+                aspect(aspects, TTAspects.GELUM, 5),
+                aspect(aspects, TTAspects.TERRA, 5),
+                aspect(aspects, TEBladeAspects.PROUD_SOUL, 5)
+            ),
+            BladeResearchStages.pages(FOX_LOOKING_FOR_EDGE_OF_GROUNDEDGE, List.of(
+                TEBladeThaumaturgeRecipes.FOX_GROUNDEDGE_BLACK_INFUSION,
+                TEBladeThaumaturgeRecipes.FOX_GROUNDEDGE_WHITE_INFUSION
+            ), 0));
+        
+        Set<ResearchParent> rainshowerParents = new LinkedHashSet<>();
+        rainshowerParents.add(ResearchParent.of(breath(ThaumaturgeBladeForms.Element.TIDE)));
+        rainshowerParents.add(new ResearchParent(BLUE_ORB, 0, true));
+        entryWithIcons(context, RAINSHOWER, CATEGORY, new Cell(10, 5),
+            List.of(
+                ResearchIcon.ofTexture(researchIcon(RAINSHOWER))
+            ),
+            rainshowerParents, Set.of(ResearchEntryMeta.ROUND), Gate.theory(3),
+            cost(
+                aspect(aspects, TEBladeAspects.RAIN, 10),
+                aspect(aspects, TEBladeAspects.STASIS, 10),
+                aspect(aspects, TEBladeAspects.SLASH_BLADE, 5),
+                aspect(aspects, TEBladeAspects.PROUD_SOUL, 5)
+            ),
+            BladeResearchStages.pages(RAINSHOWER, List.of(
+                TEBladeThaumaturgeRecipes.RAINSHOWER_TIDE_INFUSION,
+                TEBladeThaumaturgeRecipes.RAINSHOWER_FRAGMENTED_INFUSION
+            ), 0));
+    }
+    
+    private static void spellArts(BootstrapContext<IResearchEntry> context) {
+        HolderGetter<IAspect> aspects = context.lookup(IAspect.REGISTRY_KEY);
+        entryWithIcons(context, SPELL_DRIVE, CATEGORY, new Cell(-3, 2),
+            List.of(ResearchIcon.ofFocus(TEBladeSpellPartsBootstrap.DRIVE.location())),
+            parents(UNLOCK), Set.of(ResearchEntryMeta.REVERSE), Gate.theory(2),
+            cost(aspect(aspects, TEBladeAspects.SLASH_BLADE, 3), aspect(aspects, TTAspects.MOTUS, 3)), BladeResearchStages.single(SPELL_DRIVE));
+        entryWithIcons(context, SPELL_JUDGEMENT_CUT, CATEGORY, new Cell(-1, 2),
+            List.of(ResearchIcon.ofFocus(TEBladeSpellPartsBootstrap.JUDGEMENT_CUT.location())),
+            parents(UNLOCK), Set.of(ResearchEntryMeta.REVERSE), Gate.theory(3),
+            cost(aspect(aspects, TEBladeAspects.PROUD_SOUL, 5), aspect(aspects, TTAspects.VACUOS, 5)), BladeResearchStages.single(SPELL_JUDGEMENT_CUT));
+        entryWithIcons(context, SPELL_SUMMONED_SWORDS, CATEGORY, new Cell(-2, 3),
+            List.of(
+                ResearchIcon.ofFocus(TEBladeSpellPartsBootstrap.SUMMONED_SWORDS.location()),
+                ResearchIcon.ofFocus(TEBladeSpellPartsBootstrap.SUMMONED_SWORDS_ARRAY.location())),
+            parents(BLADE_RODAI), Set.of(), Gate.theory(3),
+            cost(aspect(aspects, TEBladeAspects.AKURYO, 5), aspect(aspects, TTAspects.PRAECANTATIO, 5)), BladeResearchStages.single(SPELL_SUMMONED_SWORDS));
     }
     
     private static Price familyCost(HolderGetter<IAspect> aspects, ThaumaturgeBladeForms.Family family) {
@@ -216,9 +388,13 @@ public final class BladeResearchEntries {
     }
     
     private static List<ResearchRequirement> salts(BootstrapContext<IResearchEntry> context) {
+        return items(context, TTItems.SALIS_MUNDUS.getKey());
+    }
+    
+    private static List<ResearchRequirement> items(BootstrapContext<IResearchEntry> context, ResourceKey<Item> item) {
         HolderGetter<Item> items = context.lookup(Registries.ITEM);
         return List.of(new ResearchRequirement(
-            HolderSet.direct(items.getOrThrow(TTItems.SALIS_MUNDUS.getKey())), DataComponentPatch.EMPTY, 1));
+            HolderSet.direct(items.getOrThrow(item)), DataComponentPatch.EMPTY, 1));
     }
     
     private static AspectInstance aspect(HolderGetter<IAspect> aspects, ResourceKey<IAspect> aspect, int amount) {
@@ -243,6 +419,13 @@ public final class BladeResearchEntries {
                               ResourceKey<IResearchCategory> category, Cell cell, ResourceLocation icon,
                               Set<ResearchParent> parents, Set<ResearchEntryMeta> meta, Gate gate, Price price,
                               List<IResearchStage> stages) {
+        entryWithIcons(context, id, category, cell, List.of(ResearchIcon.ofItem(icon)), parents, meta, gate, price, stages);
+    }
+    
+    private static void entryWithIcons(BootstrapContext<IResearchEntry> context, ResourceLocation id,
+                                       ResourceKey<IResearchCategory> category, Cell cell, List<ResearchIcon> icons,
+                                       Set<ResearchParent> parents, Set<ResearchEntryMeta> meta, Gate gate, Price price,
+                                       List<IResearchStage> stages) {
         Holder.Reference<IResearchCategory> categoryHolder =
             context.lookup(IResearchCategory.REGISTRY_KEY).getOrThrow(category);
         boolean gated = !id.getPath().contains("/");
@@ -259,7 +442,7 @@ public final class BladeResearchEntries {
         flags.addAll(meta);
         context.register(ResourceKey.create(IResearchEntry.REGISTRY_KEY, id), new ResearchEntry(
             categoryHolder, TEBladeResearchKeys.title(id), parents, Set.of(), cell.column(), cell.row(), adjusted,
-            flags, List.of(ResearchIcon.ofItem(icon)), List.of(), price.aspects(), gate.complexity()));
+            flags, icons, List.of(), price.aspects(), gate.complexity()));
     }
     
     private record Cell(int column, int row) {

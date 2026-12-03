@@ -7,8 +7,13 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.mrqx.slashblade.teblade.compat.TEBladeCompatManager;
+import net.mrqx.slashblade.teblade.data.loot.TEBladeGlobalLootModifierProvider;
+import net.mrqx.slashblade.teblade.data.loot.TEBladeLootTableProvider;
+import net.mrqx.slashblade.teblade.data.model.TEBladeBlockStateProvider;
+import net.mrqx.slashblade.teblade.data.model.TEBladeItemModelProvider;
 import net.mrqx.slashblade.teblade.data.recipe.TEBladeRecipeProvider;
 import net.mrqx.slashblade.teblade.data.slashblade.TEBladeDefinitionsProvider;
+import net.mrqx.slashblade.teblade.data.tag.TEBladeBlockTagGenerator;
 import net.mrqx.slashblade.teblade.data.tag.TEBladeDamageTypeTagGenerator;
 import net.mrqx.slashblade.teblade.data.thaumaturge.TEBladeThaumaturgeProvider;
 import net.mrqx.slashblade.teblade.data.truepower.TEBladeComboModifiersProvider;
@@ -28,6 +33,7 @@ public final class DataGen {
     public static void onDataGen(GatherDataEvent event) {
         RegistrySetBuilder registries = new RegistrySetBuilder()
             .add(Registries.DAMAGE_TYPE, TEBladeDamageTypesBootstrap::bootstrap);
+        
         if (TEBladeCompatManager.THAUMATURGE) {
             TEBladeThaumaturgeProvider.addRegistries(registries);
         }
@@ -46,6 +52,12 @@ public final class DataGen {
         event.createProvider(TEBladeComboModifiersProvider::new);
         
         generator.addProvider(includeServer, new TEBladeDamageTypeTagGenerator(packOutput, lookupProvider, existingFileHelper));
+        generator.addProvider(includeServer, new TEBladeBlockTagGenerator(packOutput, lookupProvider, existingFileHelper));
+        event.createProvider(TEBladeLootTableProvider::new);
+        event.createProvider(TEBladeGlobalLootModifierProvider::new);
+        
+        generator.addProvider(includeClient, new TEBladeBlockStateProvider(packOutput, existingFileHelper));
+        generator.addProvider(includeClient, new TEBladeItemModelProvider(packOutput, existingFileHelper));
         
         //<editor-fold desc="———————————————————— Thaumaturge ————————————————————">
         if (TEBladeCompatManager.THAUMATURGE) {

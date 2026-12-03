@@ -13,6 +13,7 @@ import net.minecraft.world.item.Item;
 import net.mrqx.sbr_core.registry.MrqxEntityTypesRegistry;
 import net.mrqx.slashblade.teblade.data.DataGen;
 import net.mrqx.slashblade.teblade.data.thaumaturge.aspect.TEBladeAspects;
+import net.mrqx.slashblade.teblade.registry.TEBladeBlockRegistry;
 import net.mrqx.truepower.TruePowerMod;
 import net.neoforged.neoforge.common.data.DataMapProvider;
 
@@ -56,6 +57,10 @@ public final class TEBladeAspectDataMapsProvider extends DataMapProvider {
             aspect(aspects, TEBladeAspects.PROUD_SOUL, 20),
             aspect(aspects, TEBladeAspects.SLASH_BLADE, 20),
             aspect(aspects, TEBladeAspects.AKURYO, 20)));
+        
+        add(builder, TEBladeBlockRegistry.LARGE_MANDARIN_ITEM.get(), AspectList.of(
+            aspect(aspects, TEBladeAspects.STASIS, 28),
+            aspect(aspects, TTAspects.HERBA, 28)));
     }
     
     private void entities(HolderGetter<IAspect> aspects) {

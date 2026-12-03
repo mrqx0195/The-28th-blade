@@ -34,6 +34,9 @@ public final class TEBlade {
     }
     
     public TEBlade(IEventBus modEventBus, ModContainer modContainer) {
+        TEBladeItemRegistry.ITEMS.register(modEventBus);
+        TEBladeBlockRegistry.BLOCKS.register(modEventBus);
+        TEBladeItemRegistry.CREATIVE_MODE_TABS.register(modEventBus);
         TEBladeAttachmentTypesRegistry.ATTACHMENT_TYPES.register(modEventBus);
         TEBladeComboStateRegistry.COMBO_STATE.register(modEventBus);
         TEBladeDataComponentTypesRegister.DATA_COMPONENT_TYPES.register(modEventBus);

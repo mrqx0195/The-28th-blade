@@ -1,0 +1,31 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "amount": 10,
+      "aspect": "teblade:proud_soul"
+    },
+    {
+      "amount": 35,
+      "aspect": "thaumaturge:permutatio"
+    },
+    {
+      "amount": 20,
+      "aspect": "thaumaturge:spiritus"
+    },
+    {
+      "amount": 15,
+      "aspect": "thaumaturge:desiderium"
+    }
+  ],
+  "catalyst": {
+    "item": "slashblade:proudsoul_trapezohedron"
+  },
+  "research": {
+    "entry": "teblade:gold_orb"
+  },
+  "result": {
+    "count": 1,
+    "id": "teblade:gold_orb"
+  }
+}

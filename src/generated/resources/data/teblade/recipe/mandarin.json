@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "teblade:large_mandarin"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "teblade:mandarin"
+  }
+}

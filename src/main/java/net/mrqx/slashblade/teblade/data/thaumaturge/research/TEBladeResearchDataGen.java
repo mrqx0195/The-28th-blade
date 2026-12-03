@@ -53,8 +53,8 @@ public final class TEBladeResearchDataGen {
             new AspectInstance(aspects.getOrThrow(TTAspects.PRAECANTATIO), 2));
         context.register(BladeResearchEntries.CATEGORY, new ResearchCategory(
             Optional.of(BladeResearchEntries.UNLOCK), formula,
-            TTIds.rl("textures/research/cat_infusion.png"),
-            TTIds.rl("textures/gui/gui_research_back_3.png"),
+            TEBlade.prefix("textures/research/bladecraft.png"),
+            TTIds.rl("textures/gui/gui_research_back_2_smooth.png"),
             Optional.of(TTIds.rl("textures/gui/gui_research_back_over.png")), 1028));
     }
     

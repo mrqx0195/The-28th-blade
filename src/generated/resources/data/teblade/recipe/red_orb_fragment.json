@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "teblade:red_orb"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "teblade:red_orb_fragment"
+  }
+}

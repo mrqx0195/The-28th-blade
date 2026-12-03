@@ -3,7 +3,7 @@
   "column": 2,
   "complexity": 2,
   "icons": [
-    "thaumaturge:crystal_vitium"
+    "teblade:textures/research/rodai_taint.png"
   ],
   "name": "research.teblade.rodai_taint.title",
   "note_aspects": [

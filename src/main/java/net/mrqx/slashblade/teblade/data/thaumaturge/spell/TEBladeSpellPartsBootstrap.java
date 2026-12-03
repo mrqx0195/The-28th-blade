@@ -25,6 +25,11 @@ public final class TEBladeSpellPartsBootstrap {
     private static final float DEFAULT_POWER = 1.0F;
     private static final float DEFAULT_VIS = 0.0F;
     private static final float DEFAULT_MULTIPLIER = 1.0F;
+    public static final ResourceKey<SpellPart> DRIVE = partKey("drive");
+    public static final ResourceKey<SpellPart> SUMMONED_SWORDS = partKey("summoned_swords");
+    public static final ResourceKey<SpellPart> JUDGEMENT_CUT = partKey("judgement_cut");
+    public static final ResourceKey<SpellPart> SUMMONED_SWORDS_ARRAY = partKey("summoned_swords_array");
+    
     private static final List<String> FORMATION_LABELS = List.of(
         "spell.teblade.setting.formation.spiral",
         "spell.teblade.setting.formation.storm",
@@ -32,34 +37,33 @@ public final class TEBladeSpellPartsBootstrap {
         "spell.teblade.setting.formation.heavy_rain");
     
     public static void bootstrap(BootstrapContext<SpellPart> ctx) {
-        // TODO: 绘制并换正式图标，研究中的图标也得换
-        ctx.register(partKey("drive"), part(
+        ctx.register(DRIVE, part(
             new TEBladeCrescentEdgeDelivery(),
-            "thaumaturge:textures/foci/bolt.png",
+            focusIcon("drive"),
             0xFF8A5B,
             4,
             new AspectInput.Fixed(TEBladeAspects.AKURYO),
             List.of(setting("range", 1, 8, 1, 4, 0.5F)),
             gate(BladeResearchEntries.SPELL_DRIVE)));
-        ctx.register(partKey("summoned_swords"), part(
+        ctx.register(SUMMONED_SWORDS, part(
             new TEBladeSummonedSwordsDelivery(),
-            "thaumaturge:textures/foci/projectile.png",
+            focusIcon("summoned_swords"),
             0x7FCBFF,
             5,
             new AspectInput.Fixed(TEBladeAspects.PROUD_SOUL),
             List.of(setting("count", 1, 6, 1, 2, 0.5F)),
             gate(BladeResearchEntries.SPELL_SUMMONED_SWORDS)));
-        ctx.register(partKey("judgement_cut"), part(
+        ctx.register(JUDGEMENT_CUT, part(
             new TEBladeJudgementCutEffect(),
-            "thaumaturge:textures/foci/rift.png",
+            focusIcon("judgement_cut"),
             0x8A5CFF,
             7,
             new AspectInput.Fixed(TEBladeAspects.SLASH_BLADE),
             List.of(setting("hits", 3, 8, 1, 6, 1.5F)),
             gate(BladeResearchEntries.SPELL_JUDGEMENT_CUT)));
-        ctx.register(partKey("summoned_swords_array"), part(
+        ctx.register(SUMMONED_SWORDS_ARRAY, part(
             new TEBladeSummonedSwordsArrayEffect(),
-            "thaumaturge:textures/foci/spread.png",
+            focusIcon("summoned_swords_array"),
             0x3ED9C8,
             9,
             new AspectInput.Fixed(TEBladeAspects.PROUD_SOUL),
@@ -69,11 +73,11 @@ public final class TEBladeSpellPartsBootstrap {
             gate(BladeResearchEntries.SPELL_SUMMONED_SWORDS)));
     }
     
-    private static SpellPart part(SpellBehavior behavior, String icon, int color, int complexity, AspectInput aspectInput,
+    private static SpellPart part(SpellBehavior behavior, ResourceLocation icon, int color, int complexity, AspectInput aspectInput,
                                   List<SettingSpec> settings, Optional<ResearchGate> research) {
         return new SpellPart(
             behavior,
-            ResourceLocation.parse(icon),
+            icon,
             color,
             complexity,
             DEFAULT_VIS,
@@ -102,6 +106,10 @@ public final class TEBladeSpellPartsBootstrap {
     
     private static Optional<ResearchGate> gate(ResourceLocation entry) {
         return Optional.of(new ResearchGate(entry, Optional.empty(), false));
+    }
+    
+    private static ResourceLocation focusIcon(String name) {
+        return TEBlade.prefix("textures/foci/" + name + ".png");
     }
     
     private static ResourceKey<SpellPart> partKey(String path) {

@@ -12,6 +12,7 @@ import net.mrqx.slashblade.teblade.compat.thaumaturge.blade.BladeNativeEffects;
 import net.mrqx.slashblade.teblade.compat.thaumaturge.blade.ThaumaturgeBladeForms;
 import net.mrqx.slashblade.teblade.compat.thaumaturge.registry.TEBladeThaumaturgeSlashArts;
 import net.mrqx.slashblade.teblade.data.slashblade.TEBladeDefinitionsProvider;
+import net.mrqx.slashblade.teblade.registry.TEBladeItemRegistry;
 import net.mrqx.slashblade.teblade.registry.TEBladeSwordTypes;
 
 import java.util.List;
@@ -34,7 +35,7 @@ public final class BladeDefinitions {
         if (form.equals(ThaumaturgeBladeForms.PRIMORDIAL_CURSE)) {
             properties.defaultSwordType(List.of(SwordType.BEWITCHED, TEBladeSwordTypes.ANOMALY.getValue()));
         }
-        return new SlashBladeDefinition(id(form), render(form).build(), properties.build(), List.of());
+        return new SlashBladeDefinition(id(form), render(form).build(), properties.build(), List.of(), TEBladeItemRegistry.CREATIVE_TAB.getId());
     }
     
     private static RenderDefinition.Builder render(ThaumaturgeBladeForms.Form form) {

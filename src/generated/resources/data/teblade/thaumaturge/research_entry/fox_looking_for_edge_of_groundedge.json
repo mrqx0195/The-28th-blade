@@ -1,0 +1,52 @@
+{
+  "category": "teblade:bladecraft",
+  "column": 0,
+  "complexity": 2,
+  "icons": [
+    "teblade:textures/research/fox_looking_for_edge_of_groundedge.png"
+  ],
+  "name": "research.teblade.fox_looking_for_edge_of_groundedge.title",
+  "note_aspects": [
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:bestia"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:gelum"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:terra"
+    },
+    {
+      "amount": 5,
+      "aspect": "teblade:proud_soul"
+    }
+  ],
+  "parents": [
+    "teblade:blade_rodai",
+    "thaumaturge:base_infusion",
+    "~teblade:purple_orb"
+  ],
+  "row": 3,
+  "stages": [
+    {
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "amount": 1,
+          "category": "teblade:bladecraft"
+        }
+      ],
+      "text": "research.teblade.fox_looking_for_edge_of_groundedge.stage_0"
+    },
+    {
+      "recipes": [
+        "teblade:fox_looking_for_edge_of_groundedge_black_infusion",
+        "teblade:fox_looking_for_edge_of_groundedge_white_infusion"
+      ],
+      "text": "research.teblade.fox_looking_for_edge_of_groundedge.stage_1"
+    }
+  ]
+}

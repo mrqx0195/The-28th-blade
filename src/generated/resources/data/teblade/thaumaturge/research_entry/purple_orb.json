@@ -1,0 +1,53 @@
+{
+  "category": "teblade:bladecraft",
+  "column": -1,
+  "complexity": 2,
+  "icons": [
+    "teblade:purple_orb"
+  ],
+  "name": "research.teblade.purple_orb.title",
+  "note_aspects": [
+    {
+      "amount": 5,
+      "aspect": "teblade:proud_soul"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:praecantatio"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:auram"
+    }
+  ],
+  "parents": [
+    "teblade:proudsoul_alchemy"
+  ],
+  "row": -4,
+  "stages": [
+    {
+      "obtain": [
+        {
+          "amount": 1,
+          "items": "teblade:purple_orb_fragment"
+        }
+      ],
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "amount": 1,
+          "category": "teblade:bladecraft"
+        }
+      ],
+      "text": "research.teblade.purple_orb.stage_0"
+    },
+    {
+      "recipes": [
+        "teblade:crucible/purple_orb_fragment",
+        "teblade:crucible/purple_orb",
+        "teblade:purple_orb"
+      ],
+      "text": "research.teblade.purple_orb.stage_1"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "amount": 3,
+      "aspect": "teblade:proud_soul"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumaturge:praecantatio"
+    },
+    {
+      "amount": 2,
+      "aspect": "thaumaturge:auram"
+    }
+  ],
+  "catalyst": {
+    "item": "teblade:purple_orb_fragment"
+  },
+  "research": {
+    "entry": "teblade:purple_orb"
+  },
+  "result": {
+    "count": 2,
+    "id": "teblade:purple_orb_fragment"
+  }
+}

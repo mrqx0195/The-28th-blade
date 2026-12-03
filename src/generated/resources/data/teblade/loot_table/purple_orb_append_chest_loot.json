@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "teblade:purple_orb_fragment",
+          "weight": 28
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 32
+        }
+      ],
+      "rolls": {
+        "type": "minecraft:uniform",
+        "max": 2.8,
+        "min": 0.0
+      }
+    }
+  ],
+  "random_sequence": "teblade:purple_orb_append_chest_loot"
+}

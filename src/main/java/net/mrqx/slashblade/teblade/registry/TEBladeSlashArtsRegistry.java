@@ -4,6 +4,7 @@ import mods.flammpfeil.slashblade.registry.ComboStateRegistry;
 import mods.flammpfeil.slashblade.slasharts.SlashArts;
 import net.mrqx.slashblade.teblade.TEBlade;
 import net.mrqx.slashblade.teblade.registry.combo.TEBladeComboStateRegistry;
+import net.mrqx.slashblade.teblade.registry.combo.dmc3rebellion.DMC3RebellionComboStateRegistry;
 import net.mrqx.slashblade.teblade.registry.combo.dreadstorm.DreadStormComboStateRegistry;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -26,6 +27,11 @@ public final class TEBladeSlashArtsRegistry {
         )
             .setComboStateJust(e -> DreadStormComboStateRegistry.JUDGEMENT_CUT_SLASH_JUST.getId())
             // TODO: True JCE
+            .setComboStateSuper(e -> ComboStateRegistry.JUDGEMENT_CUT_END.getId())
+    );
+    public static final DeferredHolder<SlashArts, SlashArts> REBELLION_DRIVE = SLASH_ARTS.register("rebellion_drive",
+        () -> new SlashArts(e -> DMC3RebellionComboStateRegistry.DRIVE.getId())
+            .setComboStateJust(e -> DMC3RebellionComboStateRegistry.DRIVE_END.getId())
             .setComboStateSuper(e -> ComboStateRegistry.JUDGEMENT_CUT_END.getId())
     );
 }

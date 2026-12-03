@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_blue_orb": {
+      "conditions": {
+        "items": [
+          {
+            "items": "teblade:blue_orb"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "teblade:blue_orb_fragment"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_blue_orb"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "teblade:blue_orb_fragment"
+    ]
+  }
+}

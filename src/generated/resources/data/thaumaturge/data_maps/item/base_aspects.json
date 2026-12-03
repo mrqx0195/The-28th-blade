@@ -78,6 +78,16 @@
         "amount": 20,
         "aspect": "teblade:akuryo"
       }
+    ],
+    "teblade:large_mandarin": [
+      {
+        "amount": 28,
+        "aspect": "teblade:stasis"
+      },
+      {
+        "amount": 28,
+        "aspect": "thaumaturge:herba"
+      }
     ]
   }
 }

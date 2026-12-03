@@ -1,0 +1,40 @@
+{
+  "type": "slashblade:shaped_blade",
+  "blade": "teblade:dmc3/rebellion",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "minecraft:redstone_block"
+    },
+    "B": {
+      "item": "minecraft:netherite_sword"
+    },
+    "D": {
+      "item": "teblade:gold_orb"
+    },
+    "G": {
+      "item": "teblade:green_orb_block"
+    },
+    "L": {
+      "item": "teblade:blue_orb"
+    },
+    "P": {
+      "item": "teblade:purple_orb"
+    },
+    "R": {
+      "item": "teblade:red_orb_block"
+    },
+    "W": {
+      "item": "teblade:white_orb_block"
+    }
+  },
+  "pattern": [
+    "LDP",
+    "ABA",
+    "GRW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "slashblade:slashblade"
+  }
+}

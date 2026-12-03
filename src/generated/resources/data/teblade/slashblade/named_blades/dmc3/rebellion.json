@@ -1,0 +1,38 @@
+{
+  "creativeGroup": "teblade:teblade",
+  "enchantments": [
+    {
+      "id": "minecraft:sharpness",
+      "lvl": 5
+    },
+    {
+      "id": "minecraft:sweeping_edge",
+      "lvl": 5
+    }
+  ],
+  "name": "teblade:dmc3/rebellion",
+  "properties": {
+    "attack_base": 14.0,
+    "max_damage": 1000,
+    "root_combo": "teblade:dmc3/rebellion_standby",
+    "slash_art": "teblade:rebellion_drive",
+    "special_effects": [
+      "teblade:devil_never_cry"
+    ],
+    "sword_type": [
+      "bewitched",
+      "teblade_anomaly"
+    ]
+  },
+  "render": {
+    "carry_type": "ninja",
+    "first_person_offset": [
+      0.0,
+      -0.1,
+      0.5
+    ],
+    "model": "teblade:model/named/dmc3/rebellion.obj",
+    "summon_sword_color": -11729916,
+    "texture": "teblade:model/named/dmc3/rebellion.png"
+  }
+}

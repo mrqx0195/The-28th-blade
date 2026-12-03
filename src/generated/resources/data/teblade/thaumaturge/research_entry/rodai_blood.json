@@ -3,7 +3,7 @@
   "column": 2,
   "complexity": 2,
   "icons": [
-    "thaumaturge:crimson_blade"
+    "teblade:textures/research/rodai_blood.png"
   ],
   "name": "research.teblade.rodai_blood.title",
   "note_aspects": [

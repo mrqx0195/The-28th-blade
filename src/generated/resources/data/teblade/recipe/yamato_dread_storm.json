@@ -1,0 +1,52 @@
+{
+  "type": "slashblade:shaped_blade",
+  "blade": "teblade:yamato_dread_storm",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "minecraft:lapis_block"
+    },
+    "B": {
+      "type": "slashblade:blade",
+      "items": [
+        "slashblade:slashblade"
+      ],
+      "request": {
+        "enchantments": [
+          {
+            "id": "minecraft:power",
+            "lvl": 5
+          }
+        ],
+        "name": "slashblade:yamato"
+      }
+    },
+    "D": {
+      "item": "teblade:gold_orb"
+    },
+    "G": {
+      "item": "teblade:green_orb_block"
+    },
+    "L": {
+      "item": "teblade:blue_orb"
+    },
+    "P": {
+      "item": "teblade:purple_orb"
+    },
+    "R": {
+      "item": "teblade:red_orb_block"
+    },
+    "W": {
+      "item": "teblade:white_orb_block"
+    }
+  },
+  "pattern": [
+    "LDP",
+    "ABA",
+    "GRW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "slashblade:slashblade"
+  }
+}

@@ -23,6 +23,7 @@ import net.minecraft.world.phys.Vec3;
 import net.mrqx.sbr_core.registry.MrqxComboStateRegistry;
 import net.mrqx.sbr_core.utils.MrqxSummonedSwordArts;
 import net.mrqx.slashblade.teblade.TEBlade;
+import net.mrqx.slashblade.teblade.registry.combo.dmc3rebellion.DMC3RebellionComboStateRegistry;
 import net.mrqx.slashblade.teblade.registry.combo.dreadstorm.DreadStormComboStateRegistry;
 import net.mrqx.slashblade.teblade.utils.AttackUtils;
 import net.mrqx.truepower.event.handler.ComboModifyHandler;
@@ -259,5 +260,6 @@ public final class TEBladeComboStateRegistry {
     
     static {
         DreadStormComboStateRegistry.init();
+        DMC3RebellionComboStateRegistry.init();
     }
 }

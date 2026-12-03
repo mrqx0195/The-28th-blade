@@ -1,0 +1,33 @@
+{
+  "behavior": {
+    "cancelAction": {
+      "frame": -1,
+      "jumpOnly": false
+    },
+    "tickCollideAction": [
+      {
+        "action": "IGNORE",
+        "end": 3,
+        "start": 0
+      }
+    ],
+    "tickShouldLockOn": [
+      {
+        "end": 3,
+        "start": 0,
+        "value": false
+      }
+    ],
+    "tickSnapLockOn": [
+      {
+        "end": 1,
+        "start": 0
+      }
+    ]
+  },
+  "end_frame": 397,
+  "motionLoc": "teblade:vmd/dmc3/rebellion.blade.vmd",
+  "name": "teblade.dmc3/rebellion_stinger_loop",
+  "priority": 70,
+  "start_frame": 393
+}

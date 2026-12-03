@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_large_mandarin": {
+      "conditions": {
+        "items": [
+          {
+            "items": "teblade:large_mandarin"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "teblade:mandarin"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_large_mandarin"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "teblade:mandarin"
+    ]
+  }
+}

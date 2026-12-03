@@ -2,7 +2,7 @@
   "category": "teblade:bladecraft",
   "column": 8,
   "icons": [
-    "thaumaturge:essentia_crystal"
+    "teblade:textures/research/breath_tide.png"
   ],
   "name": "research.teblade.breath_tide.title",
   "note_aspects": [

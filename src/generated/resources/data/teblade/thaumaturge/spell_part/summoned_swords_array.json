@@ -5,7 +5,7 @@
   },
   "color": 4118984,
   "complexity": 9,
-  "icon": "thaumaturge:textures/foci/spread.png",
+  "icon": "teblade:textures/foci/summoned_swords_array.png",
   "research": {
     "entry": "teblade:spell_summoned_swords"
   },

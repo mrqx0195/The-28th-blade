@@ -2,23 +2,26 @@ package net.mrqx.slashblade.teblade.event.registry;
 
 import com.mojang.math.Axis;
 import mods.flammpfeil.slashblade.capability.concentrationrank.IConcentrationRank;
+import mods.flammpfeil.slashblade.client.renderer.entity.SlashEffectRenderer;
 import mods.flammpfeil.slashblade.client.renderer.model.BladeModelManager;
 import mods.flammpfeil.slashblade.client.renderer.model.obj.Face;
 import mods.flammpfeil.slashblade.client.renderer.model.obj.WavefrontObject;
 import mods.flammpfeil.slashblade.client.renderer.util.BladeRenderState;
 import mods.flammpfeil.slashblade.client.renderer.util.MSAutoCloser;
+import mods.flammpfeil.slashblade.event.client.SlashEffectRenderConsumerInitEvent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
-import net.mrqx.sbr_core.client.renderer.entity.RendererAdvanceSlashEffect;
-import net.mrqx.sbr_core.events.AdvanceSlashEffectRenderConsumerRegistryEvent;
 import net.mrqx.slashblade.teblade.specialeffect.WitnessRainbow;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.SubscribeEvent;
 
 import java.awt.*;
 
+@OnlyIn(Dist.CLIENT)
 public final class AdvanceSlashEffectRenderConsumerRegistryHandler {
-    public static final RendererAdvanceSlashEffect.AdvanceSlashEffectRenderConsumer WITNESS_RAINBOW_RENDERER = (renderer, entity, entityYRot, partialTick, matrixStackIn, bufferIn, packedLightIn) -> {
+    public static final SlashEffectRenderer.SlashEffectRenderConsumer WITNESS_RAINBOW_RENDERER = (renderer, entity, entityYRot, partialTick, matrixStackIn, bufferIn, packedLightIn) -> {
         try (MSAutoCloser ignored = MSAutoCloser.pushMatrix(matrixStackIn)) {
             matrixStackIn.mulPose(Axis.YP.rotationDegrees(-Mth.lerp(partialTick, entity.yRotO, entity.getYRot()) - 90.0F));
             matrixStackIn.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partialTick, entity.xRotO, entity.getXRot())));
@@ -48,14 +51,14 @@ public final class AdvanceSlashEffectRenderConsumerRegistryHandler {
             int color = entity.getColor() & 0xFFFFFF;
             
             Color color1 = new Color(color);
-            float[] hsb = Color.RGBtoHSB(color1.getRed(), color1.getBlue(), color1.getGreen(), null);
+            float[] hsb = Color.RGBtoHSB(color1.getRed(), color1.getGreen(), color1.getBlue(), null);
             hsb[0] += (entity.level().getGameTime() + entity.tickCount + partialTick * 2) / 128;
             
             color = Color.HSBtoRGB(hsb[0], hsb[1], hsb[2]);
             
             IConcentrationRank.ConcentrationRanks rank = entity.getRankCode();
             
-            ResourceLocation rl = renderer.getTextureLocation(entity);
+            ResourceLocation rl = entity.getTextureLocation();
             
             // baseAlpha = 1.0f;
             int alpha = ((0xFF & (int) (0xFF * baseAlpha)) << 24);
@@ -109,7 +112,7 @@ public final class AdvanceSlashEffectRenderConsumerRegistryHandler {
     };
     
     @SubscribeEvent
-    public static void onAdvanceSlashEffectRenderConsumerRegistryEvent(AdvanceSlashEffectRenderConsumerRegistryEvent event) {
-        event.registerConsumer(WitnessRainbow.WITNESS_RAINBOW_RENDER_CONSUMER_ID, WITNESS_RAINBOW_RENDERER);
+    public static void onSlashEffectRenderConsumerInitEvent(SlashEffectRenderConsumerInitEvent event) {
+        event.register(WitnessRainbow.WITNESS_RAINBOW_RENDER_CONSUMER_ID, WITNESS_RAINBOW_RENDERER);
     }
 }

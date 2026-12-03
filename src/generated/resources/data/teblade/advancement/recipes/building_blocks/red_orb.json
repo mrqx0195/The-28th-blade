@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_red_orb_fragment": {
+      "conditions": {
+        "items": [
+          {
+            "items": "teblade:red_orb_fragment"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "teblade:red_orb"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_red_orb_fragment"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "teblade:red_orb"
+    ]
+  }
+}

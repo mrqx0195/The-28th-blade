@@ -1,0 +1,47 @@
+{
+  "category": "teblade:bladecraft",
+  "column": -4,
+  "icons": [
+    "teblade:green_orb"
+  ],
+  "name": "research.teblade.green_orb.title",
+  "note_aspects": [
+    {
+      "amount": 5,
+      "aspect": "teblade:proud_soul"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:victus"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumaturge:herba"
+    }
+  ],
+  "parents": [
+    "teblade:proudsoul_alchemy"
+  ],
+  "row": -5,
+  "stages": [
+    {
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "amount": 1,
+          "category": "teblade:bladecraft"
+        }
+      ],
+      "text": "research.teblade.green_orb.stage_0"
+    },
+    {
+      "recipes": [
+        "teblade:crucible/green_orb_fragment",
+        "teblade:crucible/green_orb",
+        "teblade:green_orb",
+        "teblade:green_orb_block"
+      ],
+      "text": "research.teblade.green_orb.stage_1"
+    }
+  ]
+}

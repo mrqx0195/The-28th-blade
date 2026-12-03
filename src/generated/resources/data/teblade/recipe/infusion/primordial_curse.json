@@ -380,6 +380,9 @@
     },
     {
       "item": "thaumaturge:runed_tablet"
+    },
+    {
+      "item": "teblade:gold_orb"
     }
   ],
   "instability": 10,

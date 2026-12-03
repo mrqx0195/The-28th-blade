@@ -1,0 +1,4 @@
+// 1.21.1	2026-12-01T02:53:28.8403893	Tags for minecraft:block mod id teblade
+4c3747552b073a8ddd4f44492269d22aa2a59531 data/minecraft/tags/block/mineable/axe.json
+3d67461a3178170442e06bc6d6ab60c1c217b2a7 data/minecraft/tags/block/mineable/pickaxe.json
+3d67461a3178170442e06bc6d6ab60c1c217b2a7 data/minecraft/tags/block/needs_stone_tool.json

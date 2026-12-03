@@ -1,0 +1,13 @@
+// 1.21.1	2026-12-01T02:53:28.8383896	Block States: teblade
+bc5a4b9f68d2971de4563758bc4104804ae782bb assets/teblade/blockstates/green_orb_block.json
+47825f2e9aa8c16662b0b22abbc912bf6ebe9e64 assets/teblade/blockstates/large_mandarin.json
+52bf2e1a78d75e75cbadebd6a4c62868c86e234c assets/teblade/blockstates/red_orb_block.json
+5cf81785a800de40e2fece667b2de0c488020de5 assets/teblade/blockstates/white_orb_block.json
+420b5426b217db3c3f4824c9cc49dd8bfed8509a assets/teblade/models/block/green_orb_block.json
+ca359b33a3e46fb9f1919202eb3c2af32bd7ceb5 assets/teblade/models/block/large_mandarin.json
+037411bf507ac9919f5ff93da97b7fe1518ca756 assets/teblade/models/block/red_orb_block.json
+daa3bb6107adc8154dcecea528b08e949906d346 assets/teblade/models/block/white_orb_block.json
+428bbec7198d960f715292fbce49cef9a948cbef assets/teblade/models/item/green_orb_block.json
+d88d8f6cf11fa38f1366b9bd84a63b42f4ed53c5 assets/teblade/models/item/large_mandarin.json
+a0b431e5fcf8e1e76bb8d888057a2a7b52d54c93 assets/teblade/models/item/red_orb_block.json
+c8936412092fda9841cd04eddf0d0a89238d90c9 assets/teblade/models/item/white_orb_block.json

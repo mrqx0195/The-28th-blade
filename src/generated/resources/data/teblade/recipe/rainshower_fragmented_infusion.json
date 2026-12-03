@@ -40,11 +40,17 @@
     },
     {
       "item": "thaumaturge:crystal_aqua"
+    },
+    {
+      "item": "teblade:blue_orb_fragment"
+    },
+    {
+      "item": "teblade:blue_orb_fragment"
     }
   ],
   "instability": 3,
   "research": {
-    "entry": "teblade:breath_tide"
+    "entry": "teblade:rainshower"
   },
   "result": {
     "components": {

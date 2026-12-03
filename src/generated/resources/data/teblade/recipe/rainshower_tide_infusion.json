@@ -45,11 +45,14 @@
     },
     {
       "item": "slashblade:proudsoul_trapezohedron"
+    },
+    {
+      "item": "teblade:blue_orb"
     }
   ],
   "instability": 7,
   "research": {
-    "entry": "teblade:breath_tide"
+    "entry": "teblade:rainshower"
   },
   "result": {
     "components": {

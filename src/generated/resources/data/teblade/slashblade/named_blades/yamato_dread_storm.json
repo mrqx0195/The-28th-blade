@@ -1,4 +1,5 @@
 {
+  "creativeGroup": "teblade:teblade",
   "enchantments": [
     {
       "id": "minecraft:power",
@@ -25,7 +26,7 @@
   "properties": {
     "attack_base": 28.0,
     "max_damage": 1000,
-    "root_combo": "teblade:dread_storm_standby",
+    "root_combo": "teblade:dread_storm/standby",
     "slash_art": "teblade:judgement_cut_dread_storm",
     "sword_type": [
       "bewitched",

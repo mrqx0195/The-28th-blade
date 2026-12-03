@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-14T23:26:20.4619842	TEBlade Thaumaturge Registry
+// 1.21.1	2026-12-01T04:44:08.847053	TEBlade Thaumaturge Registry
 3a32d1fc279cb9d302dbec3da0bebc01fac2e43a data/teblade/teblade/blade_observation/blade_rodai.json
 c25b1b88164adbb1ecfc9bb38696c7499b40d701 data/teblade/teblade/blade_observation/rodai_mystery.json
 841aec185276ea0c40adc919343a91c54e191f66 data/teblade/teblade/blade_observation/rodai_void.json
@@ -15,7 +15,7 @@ e8cc039e243c1c00441ecc94cffb18fdb3da973d data/teblade/thaumaturge/aspect/rain.js
 f5eeb441a5506e70a2d4f027428813d742d37bf3 data/teblade/thaumaturge/spell_affinity/slash_blade.json
 1fc33b5cee4b9a1fa65db900a81a8315b3b91bfe data/teblade/thaumaturge/spell_affinity/stasis.json
 c000cf336b2a2b2e45728d0b95069491ceff05d9 data/teblade/thaumaturge/spell_affinity/tempest.json
-8bbb752d1ab1284dfc903a09d85a70b7cd6fc8f7 data/teblade/thaumaturge/spell_part/drive.json
-3c7030855d4a34c736d4e28b8f097fb8e7e328fe data/teblade/thaumaturge/spell_part/judgement_cut.json
-581b7dd048b4a90d80673985c48b8b6d32dab4c4 data/teblade/thaumaturge/spell_part/summoned_swords.json
-61590db59090c4b09fd2b5ec2dd77c94a3f2b4a2 data/teblade/thaumaturge/spell_part/summoned_swords_array.json
+c73ab4aa19633cb84f0276bbde5df39e851fb657 data/teblade/thaumaturge/spell_part/drive.json
+f915320d24081478762abd2d958b5ec356d2d460 data/teblade/thaumaturge/spell_part/judgement_cut.json
+4568bcee65b22fb4baa6d38afd5e289cd8c9196d data/teblade/thaumaturge/spell_part/summoned_swords.json
+fa6e37eb22e4a33a4f966623f53326b86f4d98e6 data/teblade/thaumaturge/spell_part/summoned_swords_array.json

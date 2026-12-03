@@ -1,0 +1,27 @@
+{
+  "behavior": {
+    "cancelAction": {
+      "frame": -1,
+      "jumpOnly": false
+    },
+    "tickCollideAction": [
+      {
+        "action": "IGNORE",
+        "end": 8,
+        "start": 0
+      }
+    ],
+    "tickShouldLockOn": [
+      {
+        "end": 8,
+        "start": 0,
+        "value": false
+      }
+    ]
+  },
+  "end_frame": 331,
+  "motionLoc": "teblade:vmd/dmc3/rebellion.blade.vmd",
+  "name": "teblade.dmc3/rebellion_million_stabs_loop",
+  "priority": 70,
+  "start_frame": 319
+}

@@ -1,0 +1,58 @@
+{
+  "category": "teblade:bladecraft",
+  "column": -3,
+  "complexity": 3,
+  "icons": [
+    "teblade:gold_orb"
+  ],
+  "meta": [
+    "spiky",
+    "reverse"
+  ],
+  "name": "research.teblade.gold_orb.title",
+  "note_aspects": [
+    {
+      "amount": 10,
+      "aspect": "teblade:proud_soul"
+    },
+    {
+      "amount": 10,
+      "aspect": "thaumaturge:permutatio"
+    },
+    {
+      "amount": 10,
+      "aspect": "thaumaturge:spiritus"
+    },
+    {
+      "amount": 10,
+      "aspect": "thaumaturge:desiderium"
+    }
+  ],
+  "parents": [
+    "teblade:red_orb",
+    "teblade:green_orb",
+    "teblade:white_orb",
+    "teblade:blue_orb",
+    "teblade:purple_orb"
+  ],
+  "row": -7,
+  "stages": [
+    {
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "amount": 1,
+          "category": "teblade:bladecraft"
+        }
+      ],
+      "text": "research.teblade.gold_orb.stage_0"
+    },
+    {
+      "recipes": [
+        "teblade:crucible/gold_orb"
+      ],
+      "text": "research.teblade.gold_orb.stage_1",
+      "warp": 1
+    }
+  ]
+}

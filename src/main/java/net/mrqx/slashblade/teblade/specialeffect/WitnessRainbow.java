@@ -1,7 +1,9 @@
 package net.mrqx.slashblade.teblade.specialeffect;
 
+import mods.flammpfeil.slashblade.RegistryEvents;
 import mods.flammpfeil.slashblade.capability.concentrationrank.CapabilityConcentrationRank;
 import mods.flammpfeil.slashblade.capability.slashblade.ISlashBladeState;
+import mods.flammpfeil.slashblade.entity.EntitySlashEffect;
 import mods.flammpfeil.slashblade.event.SlashBladeEvent;
 import mods.flammpfeil.slashblade.registry.specialeffects.SpecialEffect;
 import mods.flammpfeil.slashblade.util.VectorHelper;
@@ -11,8 +13,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.mrqx.sbr_core.entity.EntityAdvanceSlashEffect;
-import net.mrqx.sbr_core.registry.MrqxEntityTypesRegistry;
 import net.mrqx.slashblade.teblade.TEBlade;
 import net.mrqx.slashblade.teblade.registry.TEBladeSpecialEffectsRegistry;
 import net.mrqx.slashblade.teblade.utils.TEBladeDamageSources;
@@ -51,7 +51,7 @@ public final class WitnessRainbow extends SpecialEffect {
             
             Level level = user.level();
             
-            EntityAdvanceSlashEffect slash = new EntityAdvanceSlashEffect(MrqxEntityTypesRegistry.ADVANCE_SLASH_EFFECT.get(), level);
+            EntitySlashEffect slash = new EntitySlashEffect(RegistryEvents.SlashEffect, level);
             Vec3 pos = user.position().add(0.0D, (double) user.getEyeHeight() * 0.75D, 0.0D)
                 .add(user.getLookAngle().scale(0.3f));
             

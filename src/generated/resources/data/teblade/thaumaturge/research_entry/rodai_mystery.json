@@ -2,7 +2,7 @@
   "category": "teblade:bladecraft",
   "column": 2,
   "icons": [
-    "thaumaturge:thaumium_sword"
+    "teblade:textures/research/rodai_mystery.png"
   ],
   "name": "research.teblade.rodai_mystery.title",
   "note_aspects": [
